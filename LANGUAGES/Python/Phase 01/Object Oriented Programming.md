@@ -43,7 +43,22 @@ alice.deactivate()
 print(alice.is_active)       # False
 ```
 **OOP bundles DATA and BEHAVIOR together into one unit called a CLASS.**
-Watch [this](https://youtu.be/IbMDCwVm63M).
+
+Watch [this](https://youtu.be/BM9tPve8T1o) : Classes & Objects (Tech with Tim);
+Watch [this](https://youtu.be/mYKGYr0xaXw) : `__init__` method;
+Watch [this](https://youtu.be/JH4q65dZPvY) : `self` object;
+Watch [this](https://youtu.be/PIKiHq1O9HQ) : Class, Static & Instance Methods;
+Watch [this](https://youtu.be/dzmYoSzL8ok) : Encapsulation;
+Watch [this](https://youtu.be/u1be7Vele5o) : Python Inheritance (Single);
+Watch [this](https://youtu.be/Q8YlYHjksLo) : Python Inheritance (Multiple);
+Watch [this](https://youtu.be/AfBc7yyigl4) : Python Polymorphism;
+Watch [this](https://youtu.be/TUpwQ6zT1cI) : Python Abstract Method & Class;
+Watch [this](https://youtu.be/qqp6QN20CpE) : `dunder` / Magic methods;
+Watch [this](https://youtu.be/Gsfsq2epdr8) : Data Classes;
+Watch [this](https://youtu.be/RtnzfYezHjo) : `--slots__` class level attribute;
+Watch [this](https://youtu.be/0mcP8ZpUR38) : Composition over Inheritance;
+Watch [this](https://youtu.be/IbMDCwVm63M) : OOP (BroCode) Full Course;
+Watch [this](https://youtu.be/q2SGW2VgwAM) : OOP (BroCode) in 10 Mins;
 
 ---
 ## Setup
@@ -73,6 +88,7 @@ code .
 ## 1. Classes & Objects
 **CLASS** = blueprint / template.
 **OBJECT** = actual thing built from the blueprint.
+
 ### The Blueprint Analogy
 Blueprint for a house:
   - Has: rooms, doors, windows
@@ -224,7 +240,7 @@ print(alice.is_active)        # False
 ```
 
 ### Class Methods
-In Python, a **class method** is a method that is bound to the class itself rather than its individual object instances. It is defined using the **`@classmethod` decorator** and automatically receives the class as its first argument, which is conventionally named `cls`. Watch [this](https://youtu.be/g-qRKZD3FgE).
+In Python, a **class method** is a method that is bound to the class itself rather than its individual object instances. It is defined using the **`@classmethod` decorator** and automatically receives the class as its first argument, which is conventionally named `cls`.
 ```python
 class User:
     # Class variable — SHARED by ALL instances
@@ -296,7 +312,7 @@ print(charlie)  # User(name='Charlie', email='charlie@test.com')
 ```
 
 ### Static Methods
-In Python, a **static method** is a function defined inside a class that **does not have access to the instance (`self`) or the class (`cls`) data**. It behaves exactly like an ordinary function but lives inside the class's namespace for logical grouping and organization. Watch [this](https://youtu.be/GZYWTm7JoWs).
+In Python, a **static method** is a function defined inside a class that **does not have access to the instance (`self`) or the class (`cls`) data**. It behaves exactly like an ordinary function but lives inside the class's namespace for logical grouping and organization.
 
 ```python
 class User:
@@ -362,142 +378,7 @@ Static method  → doesn't need self OR cls utility/helper functions
 ```
 
 ---
-## 4. Encapsulation
-**Encapsulation in Python** is the Object-Oriented Programming (OOP) concept of **bundling data (attributes) and methods (functions) into a single unit (a class)** while restricting direct access to some of the object's components. Instead of modifying data directly, you interact with it through an interface to prevent accidental changes and maintain data integrity.
-
-Encapsulation = controlling access to data hiding internal implementation details exposing only what's necessary.
-
-**Like a car:**
-  - Public:   steering wheel, pedals, gear shift (you interact with these)
-  - Private:  engine internals, fuel injection system (you don't touch these directly)
-
-### Public, Protected, Private
-In Python, **public, private, and protected members do not have strict enforcement** like they do in C++ or Java. Instead, Python relies on **naming conventions and a mechanism called name mangling** to control visibility and encapsulate data.
-
-| Access Level  | Naming Convention | Enforced by Language?           | Intended Access Scope                    |
-| ------------- | ----------------- | ------------------------------- | ---------------------------------------- |
-| **Public**    | `member`          | No                              | Anywhere (Inside, subclass, and outside) |
-| **Protected** | `_member`         | No (**Convention only**)        | Within the class and its subclasses      |
-| **Private**   | `__member`        | Partially via **Name Mangling** | Only inside the defining class           |
-
-#### 1. Public Members
-All class attributes and methods in Python are **public by default**. They can be read or modified freely from inside the class, by derived subclasses, or from outside the class instance.
-
-```python title:public.py
-class Car:
-def __init__(self, brand):
-    self.brand = brand  # Public attribute
-
-car = Car("Tesla")
-print(car.brand)  # Works: accessible outside the class
-```
-
-#### 2. Protected Members
-A member is marked protected by adding a **single leading underscore (`_`)** to its name.
-- This is strictly a **gentleman's agreement**.
-- Python will not throw an error if you access it from outside.
-- It serves as a visual warning to other developers that the member is intended for internal use and subclassing only.
-
-```python title:protected.py
-class Vehicle:
-    def __init__(self):
-        self._engine_type = "Electric"  # Protected attribute
-
-class Car(Vehicle):
-    def display(self):
-        print(self._engine_type)  # Intended usage: accessed in subclass
-
-car = Car()
-print(car._engine_type)  # Works, but highly discouraged by convention
-```
-
-#### 3. Private Members
-A member is marked private by adding a **double leading underscore (`__`)** to its name.
-- Python partially enforces this using **Name Mangling**.
-- If you try to call `instance.__variable` from outside the class, Python raises an `AttributeError`.
-- **How Name Mangling Works**: Internally, the interpreter renames the variable to `_ClassName__variable`. You can technically still access or break privacy by using this mangled name, though you should never do so in production code.
-- **Note:** _Avoid adding a double trailing underscore (like `__init__`), as those are reserved "dunder" methods and are public._
-
-```python title:private.py
-class BankAccount:
-    def __init__(self, pin):
-        self.__pin = pin  # Private attribute
-
-account = BankAccount(1234)
-
-# print(account.__pin)  
-# Error: AttributeError! Python hid it.
-
-# How to bypass via Name Mangling (Avoid doing this!):
-print(account._BankAccount__pin)  # Works: outputs 1234
-
-```
-
-#### All Together
-```python
-class BankAccount:
-    def __init__(self, owner: str, initial_balance: float):
-        # Public — anyone can access
-        self.owner = owner
-
-        # Protected — convention: single underscore
-        # "please don't access directly, but Python won't stop you"
-        # Used within the class and subclasses
-        self._transaction_history = []
-
-        # Private — double underscore
-        # Python "mangles" the name to make it harder to access
-        # Even subclasses can't easily access it
-        self.__balance = initial_balance
-
-    # Public interface — controlled access to private data
-    def deposit(self, amount: float) -> None:
-        if amount <= 0:
-            raise ValueError("Deposit amount must be positive")
-        self.__balance += amount
-        self._transaction_history.append(f"Deposit: +${amount}")
-        print(f"Deposited ${amount}. New balance: ${self.__balance}")
-
-    def withdraw(self, amount: float) -> None:
-        if amount <= 0:
-            raise ValueError("Withdrawal amount must be positive")
-        if amount > self.__balance:
-            raise ValueError("Insufficient funds")
-        self.__balance -= amount
-        self._transaction_history.append(f"Withdrawal: -${amount}")
-        print(f"Withdrew ${amount}. New balance: ${self.__balance}")
-
-    def get_balance(self) -> float:
-        """Public method to safely read balance."""
-        return self.__balance
-
-    def get_history(self) -> list:
-        """Public method to read transaction history."""
-        return self._transaction_history.copy()  # return copy, not original
-
-account = BankAccount("Alice", 1000.0)
-
-# Public access — fine
-print(account.owner)  # Alice
-
-# Protected access — works but signals "don't do this"
-print(account._transaction_history)  # []
-
-# Private access — name mangling makes it hard
-# print(account.__balance)           # AttributeError!
-
-# Python mangles __balance to _BankAccount__balance
-print(account._BankAccount__balance)  # 1000.0 (mangled name — don't do this)
-
-# Use the public interface
-account.deposit(500)
-account.withdraw(200)
-print(account.get_balance())  # 1300.0
-print(account.get_history())  # ['Deposit: +$500', 'Withdrawal: -$200']
-```
-
----
-## 5. Access Modifiers
+## 4. Access Modifiers
 In Python, **access modifiers do not exist as strict keywords** like they do in languages like Java or C++. Instead, Python relies on a community-accepted **naming convention using underscores** to dictate the visibility and accessibility of class attributes and methods.
 
 **Comparison of Python Access Modifiers:**
@@ -558,10 +439,74 @@ print(acc._Account__pin)  # Output: 1234
 **Note on Dunder Methods:** Attributes that both start and end with double underscores (like `__init__` or `__str__`) are called **dunder (double underscore) or special methods**. Name mangling **does not apply** to them, and they are not considered private modifiers.
 
 ---
-## 6. Property Decorators
-The **`@property` decorator** in Python is a built-in decorator that allows you to treat class methods like standard instance attributes. It provides an elegant way to implement **getters, setters, and deleters**, allowing you to execute background logic (such as data validation or logging) without breaking your class's public interface. Watch [this](https://youtu.be/HkbQ_NaH0Lc).
+## 5. The Four Pillars of OOP
+These four principles help keep large codebases organized, secure, and easy to scale:
 
-### The Problem
+| Pillar            | What It Means                                                                                                           | Python Implementation                                                                                 |
+| ----------------- | ----------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
+| **Encapsulation** | Bundling data and methods together while restricting direct access to internal variables to prevent accidental changes. | Prefix attributes with a single underscore (`_protected`) or double underscore (`__private`).         |
+| **Inheritance**   | Allowing a new "child" class to reuse attributes and methods from an existing "parent" class.                           | Pass the parent class in parentheses: `class Puppy(Dog):` and use `super()` to access parent methods. |
+| **Polymorphism**  | Letting different classes use the same method name while performing different actions.                                  | Override a parent method in a child class (e.g., `Dog.speak()` vs. `Cat.speak()`).                    |
+| **Abstraction**   | Hiding complex internal logic and showing only the essential features to the user.                                      | Use the built-in `abc` module (`ABC` and `@abstractmethod`) to enforce method templates.              |
+
+### 5.1 Encapsulation
+**Encapsulation in Python** is the object-oriented programming (OOP) practice of bundling data (attributes) and the methods that operate on that data within a single unit (a class), while restricting direct external access to internal state.
+
+Encapsulation = controlling access to data hiding internal implementation details exposing only what's necessary.
+
+**Like a car:**
+  - Public:   steering wheel, pedals, gear shift (you interact with these)
+  - Private:  engine internals, fuel injection system (you don't touch these directly)
+
+#### 5.1.1 Access Levels in Python
+In Python, access levels (often called access modifiers) are **public**, **protected**, and **private**, which are indicated using underscore naming conventions rather than strict keywords.
+
+| Access Level  | Syntax        | Behavior & Convention                                                                                                                                                          |
+| ------------- | ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **Public**    | `self.name`   | Accessible freely from inside and outside the class.                                                                                                                           |
+| **Protected** | `self._name`  | A naming convention signaling that the attribute is for internal use within the class and its subclasses. It can still be accessed externally, though doing so is discouraged. |
+| **Private**   | `self.__name` | Triggers **name mangling** (internally renamed to `_ClassName__name`), preventing accidental direct access or modification from outside the class.                             |
+
+#### 5.1.2 Encapsulation Varieties
+Official Python language specifications and style guides state that true "private" variables do not exist in Python; instead, encapsulation relies on naming conventions, name mangling, and the built-in `property()` function.
+
+##### 1. Non-Public Naming Conventions (`_single_underscore`)
+A name prefixed with a single leading underscore (e.g., `_spam`) should be treated as a **non-public part of the API**.
+
+- **Intent.** It signals to other developers that the attribute or method is an internal implementation detail and is subject to change without notice.
+- **Enforcement.** The Python interpreter does not block access to `_single_underscore` attributes, though tools like `from module import *` will ignore names starting with an underscore.
+
+##### 2. Name Mangling (`__double_underscore`)
+When an identifier inside a class is prefixed with at least two leading underscores and at most one trailing underscore (e.g., `__update`), Python automatically applies **name mangling** at compilation time.
+
+- **Official Purpose.** Per [PEP 8](https://peps.python.org/pep-0008/) and the official tutorial, name mangling is designed primarily to **avoid name clashes with attributes defined by subclasses**, rather than to serve as a security lock.
+- **How It Works.** Any identifier of the form `__spam` inside a class named `ClassName` is textually replaced with `_ClassName__spam`.
+- **Bypassing.** As noted in PEP 8, an insistent user can still access the attribute by calling `instance._ClassName__spam`.
+
+```python
+class Mapping:
+    def __init__(self, iterable):
+        self.items_list = []
+        self.__update(iterable)  # Mangled to _Mapping__update
+
+    def update(self, iterable):
+        for item in iterable:
+            self.items_list.append(item)
+
+    __update = update  # Private copy of original update() method
+
+class MappingSubclass(Mapping):
+    def update(self, keys, values):
+        # Provides a new signature for update()
+        # without breaking Mapping.__init__()
+        for item in zip(keys, values):
+            self.items_list.append(item)
+```
+
+##### 3. Property Decorators
+The **`@property` decorator** in Python is a built-in decorator that allows you to treat class methods like standard instance attributes. It provides an elegant way to implement **getters, setters, and deleters**, allowing you to execute background logic (such as data validation or logging) without breaking your class's public interface.
+
+###### The Problem
 ```python
 class User:
     def __init__(self, name: str, age: int):
@@ -574,7 +519,7 @@ user.age = -5       # negative age — wrong but allowed
 user.age = "old"    # string instead of int — wrong but allowed
 ```
 
-### Solution: `@property`
+###### Solution: `@property`
 The **`@property` decorator** in Python is a built-in tool that allows you to define a method but access it **like a regular data attribute** (without using parentheses `()`).
 
 It is primarily used to implement **getters, setters, and deleters** in an elegant, Pythonic way. This lets you enforce validation, compute values on the fly, or make attributes read-only without breaking the public API of your class.
@@ -672,8 +617,10 @@ try:
     user.email = "new@test.com"  # AttributeError
 except AttributeError as e:
     print(e)              # can't set attribute
+```
 
-# Real backend use:
+###### Real backend use
+```python
 class Product:
     def __init__(self, name: str, price: float, stock: int):
         self._name = name
@@ -719,8 +666,71 @@ product.stock = 0
 print(product.is_available)     # False
 ```
 
+#### 5.1.3 All Together
+```python
+class BankAccount:
+    def __init__(self, owner: str, initial_balance: float):
+        # Public — anyone can access
+        self.owner = owner
+
+        # Protected — convention: single underscore
+        # "please don't access directly, but Python won't stop you"
+        # Used within the class and subclasses
+        self._transaction_history = []
+
+        # Private — double underscore
+        # Python "mangles" the name to make it harder to access
+        # Even subclasses can't easily access it
+        self.__balance = initial_balance
+
+    # Public interface — controlled access to private data
+    def deposit(self, amount: float) -> None:
+        if amount <= 0:
+            raise ValueError("Deposit amount must be positive")
+        self.__balance += amount
+        self._transaction_history.append(f"Deposit: +${amount}")
+        print(f"Deposited ${amount}. New balance: ${self.__balance}")
+
+    def withdraw(self, amount: float) -> None:
+        if amount <= 0:
+            raise ValueError("Withdrawal amount must be positive")
+        if amount > self.__balance:
+            raise ValueError("Insufficient funds")
+        self.__balance -= amount
+        self._transaction_history.append(f"Withdrawal: -${amount}")
+        print(f"Withdrew ${amount}. New balance: ${self.__balance}")
+
+    def get_balance(self) -> float:
+        """Public method to safely read balance."""
+        return self.__balance
+
+    def get_history(self) -> list:
+        """Public method to read transaction history."""
+        return self._transaction_history.copy()  # return copy, not original
+
+account = BankAccount("Alice", 1000.0)
+
+# Public access — fine
+print(account.owner)  # Alice
+
+# Protected access — works but signals "don't do this"
+print(account._transaction_history)  # []
+
+# Private access — name mangling makes it hard
+# print(account.__balance)           # AttributeError!
+
+# Python mangles __balance to _BankAccount__balance
+print(account._BankAccount__balance)  # 1000.0 (mangled name — don't do this)
+
+# Use the public interface
+account.deposit(500)
+account.withdraw(200)
+print(account.get_balance())  # 1300.0
+print(account.get_history())  # ['Deposit: +$500', 'Withdrawal: -$200']
+```
+
 ---
-## 7. Inheritance
+### 5.2 Inheritance
 **Inheritance** in Python is a core Object-Oriented Programming (OOP) feature that allows a child class to adopt the attributes and methods of a parent class. It maximizes code reusability and builds clear, logical hierarchies within a codebase
 
 Inheritance = a class INHERITS attributes and methods from another class.
@@ -734,7 +744,7 @@ Real world:
   Cat   (child)   → inherits Animal + adds: indoor, meow()
 ```
 
-### Single Inheritance
+#### Single Inheritance
 **Single inheritance in Python occurs when a child class (subclass) inherits attributes and methods from exactly one parent class (superclass)**. This represents a direct, one-to-one relationship that promotes code reusability and builds a clean logical hierarchy. Watch [this](https://youtu.be/an59YHkdK9A) for inheritance.
 ```python
 # BASE CLASS (Parent)
@@ -832,7 +842,7 @@ print(issubclass(Post, BaseModel))  # True
 print(issubclass(User, Post))       # False
 ```
 
-### `super()` - Calling Parent Methods
+#### `super()` - Calling Parent Methods
 The **`super()` function in Python** gives you access to methods and properties of a parent (or sibling) class without naming it explicitly. It is primarily used to **extend or reuse parent class functionality** inside a subclass, ensuring clean initialization and proper method overriding.
 
 ```python
@@ -883,7 +893,7 @@ print(tesla.charge_level)  # 100 (already full)
 print(tesla.stop())        # 2024 Tesla Model 3 stopped
 ```
 
-### Multiple Inheritance & MRO
+#### Multiple Inheritance & MRO
 **Multiple Inheritance** in Python occurs when a child class derives attributes and methods from **more than one parent class**. To handle conflicts when multiple parents share identical method names, Python relies on the **Method Resolution Order (MRO)**, an ordered lookup path computed via the **C3 Linearization algorithm**. Watch [this](https://youtu.be/Q8YlYHjksLo).
 ```python
 # Python allows inheriting from multiple classes
@@ -919,7 +929,7 @@ print(Duck.__mro__)
 # Python searches: Duck → Flyable → Swimmable → object
 ```
 
-### Real Backend - `Mixins`
+#### Real Backend - `Mixins`
 ```python
 # Mixins — small reusable pieces
 
@@ -972,7 +982,7 @@ print(article.updated_at)    # 2024-01-16
 ```
 
 ---
-## 8. Polymorphism
+### 5.3 Polymorphism
 **Polymorphism** in Python is a core Object-Oriented Programming (OOP) concept that allows **different types of objects to respond to the same method or function call** in their own unique ways. Derived from the Greek words for _"many forms,"_ it shifts the programming focus away from an object's specific class to its actionable behaviors, making code significantly more flexible, modular, and reusable.
 
 Polymorphism = "many forms"
@@ -983,7 +993,7 @@ Like the word "speak":
   Dog.speak()   → "Woof"
   Cat.speak()   → "Meow"
 ```
-Same method name, different implementation. You can call `.speak()` on ANY animal without knowing the type. Watch [this](https://youtu.be/tHN8I_4FIt8).
+Same method name, different implementation. You can call `.speak()` on ANY animal without knowing the type.
 
 ```python
 class Notification:
@@ -1057,8 +1067,8 @@ send_all_notifications(notifications)
 # No changes to send_all_notifications()!
 ```
 
-### Duck Typing
-**Duck typing** is a programming concept where an object's suitability for a task is determined by the presence of certain methods and attributes, rather than its actual type or explicit class inheritance. Watch [this](https://youtu.be/Qe03kCuTMoU).
+#### Duck Typing
+**Duck typing** is a programming concept where an object's suitability for a task is determined by the presence of certain methods and attributes, rather than its actual type or explicit class inheritance.
 ```python
 # Duck typing - another form of polymorphism
 # "If it walks like a duck and quacks like a duck, it's a duck"
@@ -1076,7 +1086,7 @@ send_all_notifications(notifications)
 ```
 
 ---
-## 9. Abstraction
+### 5.4 Abstraction
 **Abstraction in Python** is the process of hiding complex internal implementation details and exposing only the essential features of an object. It reduces code complexity by forcing developers to focus on _what_ an object does rather than _how_ it does it.
 
 Abstraction = define WHAT something does without defining HOW it does it.
@@ -1084,7 +1094,7 @@ Abstraction = define WHAT something does without defining HOW it does it.
 Like a contract: "Any class that inherits from me MUST implement these methods"
 If they don't implement them → Python raises an error
 ```
-Watch [this](https://youtu.be/97V7ICVeTJc).
+
 ```python
 from abc import ABC, abstractmethod
 from typing import List, Optional
@@ -1225,9 +1235,9 @@ print(service.get_user(1))  # Alice
 ```
 
 ---
-## 10. `Magic/Dunder` Methods
+## 7. `Magic/Dunder` Methods
 **Magic methods** (also called **dunder methods** because they start and end with **d**ouble **under**scores) are special built-in Python methods that let you define how custom objects interact with standard syntax, operators, and built-in functions. You rarely call them directly; instead, Python triggers them automatically behind the scenes when you perform specific operations like adding numbers (`+`), fetching container lengths (`len()`), or printing an object.
-Watch [this](https://youtu.be/qqp6QN20CpE). Also [this](https://youtu.be/NwjSP1_WEfE) (BroCode).
+
 ```python
 class Vector:
     """2D Vector — shows common dunder methods."""
@@ -1370,8 +1380,8 @@ with APIResponse({"id": 1}, 201) as resp:
 ```
 
 ---
-## 11. Dataclasses
-A **Python dataclass** is a regular class decorated with `@dataclass` from the built-in `dataclasses` module that **automatically generates special boilerplate methods** like `__init__()`, `__repr__()`, and `__eq__()` based on type annotations. Introduced in Python 3.7, it streamlines the creation of classes meant primarily for storing data. Watch [this](https://youtu.be/Gsfsq2epdr8).
+## 8. Dataclasses
+A **Python dataclass** is a regular class decorated with `@dataclass` from the built-in `dataclasses` module that **automatically generates special boilerplate methods** like `__init__()`, `__repr__()`, and `__eq__()` based on type annotations. Introduced in Python 3.7, it streamlines the creation of classes meant primarily for storing data.
 
 Dataclasses = a shortcut for creating classes that mainly HOLD data.
 ```
@@ -1490,8 +1500,8 @@ print(request)
 ```
 
 ---
-## 12. `__slots__`
-In Python, **`__slots__`** is a special class-level attribute that optimizes memory usage and speeds up attribute access by preventing the creation of the default instance dictionary (`__dict__`). Watch [this](https://youtu.be/Iwf17zsDAnY).
+## 9. `__slots__`
+In Python, **`__slots__`** is a special class-level attribute that optimizes memory usage and speeds up attribute access by preventing the creation of the default instance dictionary (`__dict__`).
 
 ```python
 # __slots__ restricts what attributes an object can have
@@ -1541,7 +1551,7 @@ print(sys.getsizeof(WithSlots()))  # ~32 bytes (smaller)
 ```
 
 ---
-## 13. Composition vs Inheritance
+## 10. Composition vs Inheritance
 In Python object-oriented programming, **inheritance** models an **"is-a" relationship** where a child class derives directly from a parent class. **Composition** models a **"has-a" relationship** where a class builds complex behavior by referencing instances of other independent classes as attributes.
 
 | Feature               | Inheritance                                     | Composition                                     |
@@ -1799,25 +1809,6 @@ Exercise 3:
 # Add a method: word_count() → number of words in content
 # Add a property: preview → first 100 chars of content + "..."
 # Add a class method: from_dict(data: dict) -> BlogPost
-```
-
----
-## Phase 1.3 Complete!
-**You now know:**
-```
-✅ Classes and objects
-✅ __init__, self, instance variables
-✅ Instance, class, and static methods
-✅ Encapsulation (public, protected, private)
-✅ Inheritance (single, multiple, MRO)
-✅ super() and method overriding
-✅ Polymorphism and duck typing
-✅ Abstraction with ABC
-✅ Magic/dunder methods
-✅ Property decorators
-✅ Dataclasses
-✅ __slots__
-✅ Composition vs Inheritance
 ```
 
 ---

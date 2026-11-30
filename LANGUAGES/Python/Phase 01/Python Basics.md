@@ -22,6 +22,13 @@ touch basics.py
 ```
 **Write every example yourself. Don't copy-paste. Type it.**
 
+Use [[Python Collections Cheatsheet|this]] : Python Collection Cheatsheet;
+Watch [this](https://youtu.be/h-zcj4DmqHk) : When to use Python Data Structures (List, Tuple, Set, Dict);
+Watch [this](https://youtu.be/gOMW_n2-2Mw) : Lists, Sets, and Tuples;
+Watch [this] : Python Comprehensions;
+Watch [this](https://youtu.be/-mS7K2K1IWk) : Unpacking;
+Watch [this](https://youtu.be/_kNL5NcOqkg) : Packing & Unpacking;
+
 ---
 ## 1. Variables & Data Types
 In Python, **variables are reserved memory locations used to store data values**, created automatically the moment you assign a value to them using the `=` operator. Python is **dynamically typed**, meaning you do not need to explicitly declare a variable's data type, and the same variable can change types during execution.
@@ -946,7 +953,13 @@ Collection = single "variable" used to store multiple values.
 - `SET` - `{}` **Unordered** & **Unique**. but Add/Remove OK. No Duplicates.
 - `TUPLES` - `()` **ordered** & **Unchangeable**. Duplicate OK. Faster.
 
-Watch [this](https://youtu.be/gOMW_n2-2Mw) for better understanding. Also [this](https://youtu.be/11WrzU81q68).
+| Data Type      | Syntax             | Ordered           | Mutable (Changeable)   | Allows Duplicates      | Indexing / Access                  |
+| -------------- | ------------------ | ----------------- | ---------------------- | ---------------------- | ---------------------------------- |
+| **List**       | `[1, 2, 3]`        | Yes               | Yes                    | Yes                    | By integer index (`0, 1...`)       |
+| **Tuple**      | `(1, 2, 3)`        | Yes               | No (Immutable)         | Yes                    | By integer index (`0, 1...`)       |
+| **Set**        | `{1, 2, 3}`        | No                | Yes (Add/Remove items) | No                     | No indexing (Membership test only) |
+| **Dictionary** | `{"a": 1, "b": 2}` | Yes (Python 3.7+) | Yes                    | Keys: No / Values: Yes | By unique key (`dict["a"]`)        |
+
 ### 9.1 Lists - Ordered, Changeable
 In programming, an **ordered** and **changeable** (mutable) list is a data structure, most commonly associated with [Python Lists](https://www.w3schools.com/python/python_lists.asp) that allows you to store multiple items, modify them after creation, and maintain a fixed sequence.
 ```python
@@ -1076,7 +1089,7 @@ print(pending)  # {2, 4}
 ### 9.3 Tuples - Ordered, Unchangeable
 Tuples in Python are **ordered**, **immutable** collections of items. They allow duplicate values and can hold mixed data types (strings, numbers, etc.). Once created, you cannot change, add, or remove their elements.
 
-Examples of tuples are mixed with [[#11. Unpacking & Packing|packing & unpacking]]. Try to understand both at the same time and learn Tuples [here](https://youtu.be/w6hL_dszMxk).
+Examples of tuples are mixed with [[#11. Unpacking & Packing|packing & unpacking]].
 ```python
 # TUPLES
 # Like lists BUT cannot be changed after creation
@@ -1131,7 +1144,6 @@ print(f"User {user_id}: {name}")
 ### 9.4 Dictionaries - Key-Value Pairs
 A **Python dictionary stores data in key-value pairs** where each unique key maps directly to a specific value. Dictionaries are written using curly braces `{}` with colons `:` separating the keys and values. Dicts are ordered & changeable, No Duplicates.
 
-Watch [this](https://youtu.be/MZZSMaEAC2g) for better understanding.
 ```python
 # ─────────────────────────────────────────
 # DICTIONARIES
@@ -1225,9 +1237,14 @@ print(city)  # New York
 
 ---
 ## 10. Comprehensions - Python's Superpower
-**Comprehensions** in Python are concise, single-line syntactic patterns used to create new collections from existing iterables. They replace verbose `for` loops, making your code cleaner, more readable, and often faster.
+**Comprehensions** in Python are concise, single-line syntactic patterns used to create new collections from existing iterables. They replace verbose `for` loops, making your code cleaner, more readable, and often faster. Generator comprehension is in next chapter.
 
-For better understanding, watch [this](https://youtu.be/YlY2g2xrl6Q).
+| Type           | Syntax                            | Output                    | Example                                              |
+| -------------- | --------------------------------- | ------------------------- | ---------------------------------------------------- |
+| **List**       | `[expr for item in iterable]`     | A new `list`              | `[x**2 for x in range(4)]` → `[0, 1, 4, 9]`          |
+| **Dictionary** | `{key: val for item in iterable}` | A new `dict`              | `{x: x**2 for x in range(3)}` → `{0: 0, 1: 1, 2: 4}` |
+| **Set**        | `{expr for item in iterable}`     | A `set` of unique items   | `{x % 2 for x in range(4)}` → `{0, 1}`               |
+
 ```python
 # LIST COMPREHENSION
 # Short, readable way to create lists
@@ -1256,7 +1273,9 @@ users = [
 # Get all active user names
 active_names = [u["name"] for u in users if u["is_active"]]
 print(active_names)  # ['Alice', 'Charlie']
+```
 
+```python
 # ─────────────────────────────────────────
 # DICT COMPREHENSION
 # ─────────────────────────────────────────
@@ -1276,7 +1295,9 @@ users = [
 users_by_id = {user["id"]: user for user in users}
 print(users_by_id[2])  # {"id": 2, "name": "Bob"}
 # Now you can look up any user by ID instantly
+```
 
+```python
 # ─────────────────────────────────────────
 # SET COMPREHENSION
 # ─────────────────────────────────────────
@@ -1288,7 +1309,6 @@ print(unique_emails)  # {'alice@test.com', 'bob@test.com'}
 ---
 ## 11. Unpacking & Packing
 **Packing and unpacking** in Python refer to grouping multiple individual values into a single collection (packing) and extracting values from a collection back into separate variables (unpacking). These operations make code highly readable, concise, and dynamic.
-Watch [this](https://youtu.be/_kNL5NcOqkg) for better understanding. Also [this](https://youtu.be/mSUBfY-Geuc).
 ```python
 # ─────────────────────────────────────────
 # UNPACKING

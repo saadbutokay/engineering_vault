@@ -40,8 +40,9 @@ code .
 ---
 ## 1. Iterators & Generators
 In Python, **iterators and generators are tools used for memory-efficient, lazy evaluation** of data streams. They allow you to process data one item at a time instead of loading entire datasets into memory at once.
+
 ### Iterators
-In Python, an **iterator** is an object that allows you to traverse through all the elements of a collection (like a list, tuple, or dictionary) **one element at a time**. Technically, a Python iterator is any object that implements the **Iterator Protocol**, which consists of two special methods: `__iter__()` and `__next__()`. Watch [this](https://youtu.be/k0D3MQwLn7A).
+In Python, an **iterator** is an object that allows you to traverse through all the elements of a collection (like a list, tuple, or dictionary) **one element at a time**. Technically, a Python iterator is any object that implements the **Iterator Protocol**, which consists of two special methods: `__iter__()` and `__next__()`.
 
 ```python title:iterator.py
 # What happens when you write: for item in something
@@ -95,7 +96,7 @@ print(next(counter2))   # 3
 ### Generators
 In Python, a **generator** is a special type of function that returns an iterable **generator object**. Unlike regular functions that calculate an entire dataset and return it all at once, generators use the **`yield` keyword** to produce values **one at a time, on demand**.
 
-Because they generate data dynamically instead of storing the entire sequence in memory, they are incredibly **memory-efficient** and are the industry-standard choice for handling large files, data streams, or infinite loops. Watch [this](https://youtu.be/G1lJeEIl05o).
+Because they generate data dynamically instead of storing the entire sequence in memory, they are incredibly **memory-efficient** and are the industry-standard choice for handling large files, data streams, or infinite loops.
 
 ```python title:generators.py
 # Generators are functions that YIELD values one at a time
@@ -299,7 +300,6 @@ A decorator is a function that WRAPS another function adding behavior BEFORE and
 Like a sandwich: bread (before code) + your function + bread (after code)
 ```
 **Used for:** logging, authentication, caching, timing, validation, rate limiting.
-Watch [this](https://youtu.be/U-G-mSd4KAE).
 
 ### Understanding Functions as Objects First
 ```python
@@ -561,7 +561,7 @@ except Exception as e:
 ---
 ## 3. Context Managers
 Context managers handle SETUP and TEARDOWN automatically. They guarantee cleanup even if an error occurs.
-In Python, a **context manager** is an object that allocates and releases resources precisely when you need them. They are most commonly used via the **`with` statement**, which guarantees that setup and cleanup actions are performed automatically, even if errors or exceptions occur inside the block. Watch [this](https://youtu.be/Lv1treHIckI).
+In Python, a **context manager** is an object that allocates and releases resources precisely when you need them. They are most commonly used via the **`with` statement**, which guarantees that setup and cleanup actions are performed automatically, even if errors or exceptions occur inside the block.
 
 The most classic example is opening a file:
 ```python
@@ -812,7 +812,7 @@ with ExitStack() as stack:
 
 ---
 ## 4. Exception Handling
-**Exception handling in Python** allows a program to deal with unexpected runtime errors without crashing. It provides a controlled pathway to detect errors, manage them gracefully, and let your program resume execution. Python uses **four primary blocks (`try`, `except`, `else`, `finally`)** and the **`raise` keyword** to manage exceptions. Watch [this](https://youtu.be/j_q6NGOwDJo) and, [this](https://youtu.be/V_NXT2-QIlE).
+**Exception handling in Python** allows a program to deal with unexpected runtime errors without crashing. It provides a controlled pathway to detect errors, manage them gracefully, and let your program resume execution. Python uses **four primary blocks (`try`, `except`, `else`, `finally`)** and the **`raise` keyword** to manage exceptions.
 ### `try`, `except`, `else`, `finally`
 Here is how the four main keywords work together:
 ```python
@@ -2248,26 +2248,6 @@ print(route_request(req3))  # Get user 42
 #   can_transition_to(new_status) → bool
 #   transition_to(new_status) → OrderStatus (or raise InvalidTransitionError)
 #   available_transitions() → List[OrderStatus]
-```
-
----
-
-## Phase 1.4 Complete!
-**You now know:**
-```
-Iterators and generators (yield, send, yield from)
-Generator expressions
-Decorators (function, class-based, with arguments, stacking)
-Context managers (__enter__/__exit__, @contextmanager)
-Full exception handling (custom exceptions, chaining)
-File handling (text, JSON, CSV, pathlib)
-Regular expressions (patterns, groups, compile)
-Collections (Counter, defaultdict, namedtuple, deque)
-Functools (lru_cache, partial, reduce, cached_property)
-Itertools (chain, groupby, combinations, product)
-Typing module (Literal, Protocol, TypeVar, Callable)
-Enums (Enum, IntEnum, Flag, methods)
-Walrus operator and match-case
 ```
 
 ---

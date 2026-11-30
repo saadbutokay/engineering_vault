@@ -36,7 +36,17 @@ token = validate_token(request.headers.get("Authorization"))
 
 # Logic changes? Update ONE place. Done.
 ```
-**Functions are the foundation of maintainable code.** Watch [this](https://youtu.be/89cGQjB5R4M) for better understanding. Also [this](https://youtu.be/u-OmVr_fT4s).
+
+Watch [this](https://youtu.be/ysoVpKxefzM) : Python Parameters vs Arguments;
+Watch [this](https://youtu.be/Vh__2V2tXUM) : Python `*ARGS` & `**KWARGS`;
+Watch [this](https://youtu.be/38uGbVYICwg) : Function Scopes;
+Watch [this](https://youtu.be/yiSdpYmZA2w) : Python Closure;
+Watch [this](https://youtu.be/IljPHDyBRog) : Lambda Function (BroCode);
+Watch [this](https://youtu.be/xZtTIm3fpfA) : Higher Order Functions;
+Watch [this](https://youtu.be/ivl5-snqul8) : Recursive Functions;
+Watch [this](https://youtu.be/0YUdYk5E-w4) : Python Docstrings;
+Watch [this](https://youtu.be/u-OmVr_fT4s) : Python Functions;
+Watch [this](https://youtu.be/89cGQjB5R4M) : Python Functions (BroCode);
 
 ---
 ## Setup
@@ -248,7 +258,7 @@ response = create_api_response(
 ---
 ## 3. `*args` and `**kwargs`
 In Python, **`*args` and `**kwargs`** allow a function to accept an **arbitrary number of arguments**. This makes your functions flexible and capable of handling varying inputs without breaking the function signature.
-Watch [this](https://youtu.be/Vh__2V2tXUM) for better understanding.
+
 ### `*args` - Variable Positional Arguments
 When you don't know how many arguments will be passed. `*args` collects them all into a TUPLE.
 ```python
@@ -363,7 +373,7 @@ def paginate_query(
 
 ---
 ## 4. Scope - The LEGB Rule
-Scope = where a variable is visible/accessible. Watch [this](https://youtu.be/38uGbVYICwg).
+Scope = where a variable is visible/accessible.
 Python has 4 levels of scope:
 ```
 L — Local      (inside the current function)
@@ -498,7 +508,7 @@ print(x)            # L: not here → E: not here → G: global → found! print
 ---
 ## 5. Closures
 A closure is a function that REMEMBERS the variables from its enclosing scope, even after that scope is gone.
-Like a backpack - the inner function carries variables from the outer function wherever it goes. Watch [this](https://youtu.be/tNSOaA1z6Uo).
+Like a backpack - the inner function carries variables from the outer function wherever it goes.
 ```python
 def make_multiplier(factor):
     # 'factor' lives in make_multiplier's scope
@@ -600,7 +610,7 @@ print(counter(5))   # 17
 
 ---
 ## 6. Lambda Functions
-Lambda = anonymous (no-name) function written in ONE line for SIMPLE operations. Watch [this](https://youtu.be/IljPHDyBRog).
+Lambda = anonymous (no-name) function written in ONE line for SIMPLE operations.
 
 **Syntax:** `lambda parameters: expression`
 ```python
@@ -686,7 +696,7 @@ def process(x):
 
 ---
 ## 7. Higher-Order Functions
-A higher-order function either: Takes a function as an argument, OR Returns a function as output (like closures). Watch [this](https://youtu.be/xZtTIm3fpfA).
+A higher-order function either: Takes a function as an argument, OR Returns a function as output (like closures).
 
 Functions are "first-class" in Python:
 - Can be stored in variables
@@ -878,7 +888,7 @@ print(merged)
 
 ---
 ## 8. Recursion
-A function that calls ITSELF. Watch [this](https://youtu.be/ivl5-snqul8).
+A function that calls ITSELF.
 Every recursive function needs:
 1. BASE CASE - when to stop (no more calling itself)
 2. RECURSIVE CASE - call itself with a SMALLER problem
@@ -1415,21 +1425,6 @@ Exercise 4:
 - that builds an HTTP request log string
 - log_request("GET", "/users", status=200, duration=45)
 - → "[GET] /users | status=200 | duration=45ms"
-```
-
----
-## Phase 1.2 Complete!
-**You now know:**
-```
-✅ Defining functions and return values
-✅ All parameter types (positional, default, *args, **kwargs)
-✅ The mutable default argument trap
-✅ Scope and the LEGB rule
-✅ Closures and nonlocal
-✅ Lambda functions
-✅ Higher-order functions (map, filter, reduce)
-✅ Recursion
-✅ Docstrings and type hints
 ```
 
 ---

@@ -13,6 +13,13 @@ Your computer
 ```
 **Get this right once. It'll serve you for years.**
 
+Use [[Terminal Cheatsheet|this]] : Terminal Cheatsheet;
+Watch [this](https://youtu.be/G9_FNnApn_E) : Python Virtual Environments;
+Watch [this](https://youtu.be/Y21OR1OPC9A) : Python VE (`venv` and `pip`);
+Watch [this](https://youtu.be/Ji2XDxmXSOM) : Python `Poetry`;
+Watch [this](https://youtu.be/8zggSBvTQbM) : Python `uv`;
+Watch [this](https://youtu.be/BDkr0HH_QAQ) : Python `Poetry` vs `uv`;
+
 ---
 ## 1. Installing Python
 
@@ -26,7 +33,8 @@ print("Hello")  →  "oh, print means         → displays
 Python is the program that READS and RUNS your code. Without it, your `.py` files are just text files.
 
 ### 1.2 Installing Python
-**Step 1: Check if Python is already installed**
+
+#### Step 1: Check if Python is already installed
 Open your terminal and type:
 ```bash
 python3 --version
@@ -41,7 +49,8 @@ Python 3.12.3
 command not found: python3
 ```
 
-**Step 2: Install Python 3.12+**
+#### Step 2: Install Python 3.12+
+
 **Windows:**
 1. Go to [python.org/downloads](https://python.org/downloads)
 2. Download Python 3.12.x (the latest 3.12)
@@ -120,7 +129,7 @@ We use VS Code. It's free, fast, and used by millions.
 3. Install it
 4. Open it
 
-### 2.3 Essential Extensions
+### 2.3 Essential Extensions (Optional)
 Open VS Code. Press `Ctrl+Shift+X` (Windows/Linux) or `Cmd+Shift+X` (Mac). This opens the Extensions panel. Search and install each one:
 
 **1. Python (by Microsoft)**
@@ -233,7 +242,7 @@ Click folder → click file  →   cd documents/myproject
 Double click program       →   python3 main.py
 Create new folder          →   mkdir new_folder
 ```
-As a backend engineer, you'll live in the terminal. Servers don't have graphical interfaces. Just terminal. use [[Terminal Cheatsheet]] for quick access.
+As a backend engineer, you'll live in the terminal. Servers don't have graphical interfaces. Just terminal.
 
 ### 1.1 Opening the Terminal
 ```
@@ -351,6 +360,8 @@ This is what you'll use 90% of the time.
 ---
 ## 4. Virtual Environments
 The Most Important Concept Here.
+A **Python virtual environment** is an isolated workspace that keeps a project's dependencies and libraries separate from your global Python installation and other projects. Using the built-in [Python venv module](https://docs.python.org/3/library/venv.html) prevents version conflicts when different projects require different versions of the same package.
+
 ### 4.1 The Problem Without VE
 Imagine this:
 ```
@@ -392,7 +403,19 @@ No conflicts. Each project lives in its own world.
 - They don't share furniture (packages).
 - They don't interfere with each other.
 
-### 4.2 Creating Your First VE
+### 4.2 Your First VE
+Python’s **built-in `venv` module** comes pre-installed with Python 3.3+ and requires no external downloads to create isolated environments [Python venv documentation](https://docs.python.org/3/library/venv.html).
+
+#### Built-in `venv` vs. Third-Party Tools
+
+|Tool|Best For|Key Advantage|Built-in?|
+|---|---|---|---|
+|**`venv`**|Standard Python projects|Zero setup; included in the standard library|Yes|
+|**[`uv`](https://docs.astral.sh/uv/)**|Speed and modern workflows|Installs Python versions and packages 10–100x faster than `pip`|No|
+|**[`conda`](https://docs.conda.io/)**|Data science & ML|Manages non-Python binaries (like CUDA, C/C++ libraries)|No|
+### 4.3 Create your VE
+Creating a Python virtual environment (`venv`) takes **five quick steps** in your terminal or command prompt.
+
 **Step 1: Create a project folder**
 ```bash
 # Go to where you keep projects
@@ -416,7 +439,7 @@ python3 -m venv venv #mostly use env
 # venv            → name of the environment folder
 ```
 
-You'll see a new folder called `env/` appear:
+**You'll see a new folder called `env/` appear:**
 ```python
 my_first_project/
 └── venv/
@@ -463,7 +486,7 @@ deactivate
 # Prompt goes back to normal (no venv prefix)
 ```
 
-### 4.3 The Golden Rules of VE
+### 4.4 The ==🔴Golden Rules== of VE
 ```
 Rule 1: ONE virtual environment per project
         Never share environments between projects
@@ -482,12 +505,18 @@ Rule 5: Use venv/ as the folder name
 ```
 
 ---
-## 5. pip & Package Management
-pip = Python's package installer, like an app store, but for Python libraries.
+## 5. `pip` & Package Management
+**`pip` is the standard package installer for Python****.** It lets you download, install, update, and remove third-party libraries and dependencies from the [Python Package Index (PyPI)](https://pypi.org/) so you do not have to write everything from scratch.
+
+`pip` = Python's package installer, like an app store, but for Python libraries.
 
 Instead of manually downloading code, you just say: pip install requests. And pip downloads and installs it automatically.
 
 ### 5.1 Basic pip Commands
+Always activate your venv first before you use `pip`!
+If you use **`pip` without `venv`**, packages install globally on your machine. When Project A needs `Django 4.2` and Project B needs `Django 5.1`, installing one overwrites the other and breaks your setup.
+
+Using **`venv` with `pip`** gives each project its own private folder (`site-packages`) so dependencies never collide.
 ```bash
 # Always activate your venv first!
 source venv/bin/activate
@@ -519,6 +548,7 @@ pip search requests
 
 ### 5.2 `requirements.txt`
 Sharing Your Dependencies.
+A **`requirements.txt` file is a plain-text file used in Python projects to list external packages and their versions**, allowing developers to replicate the exact same environment on any machine.
 
 **The problem:**
 ```
@@ -606,10 +636,106 @@ venv/
 Watch [this](https://youtu.be/Y21OR1OPC9A) if you don't understand.
 
 ---
-## 6. Poetry
+## 6. `uv`
+**uv** is a fast Python package and project manager written in Rust. It combines tools like `pip`, `pip-tools`, `pipx`, `poetry`, `pyenv`, and `virtualenv` into a single CLI.
+
+| Feature                       | `uv`                                | `Poetry`                                       | `venv` + `pip` ("env")                   |
+| ----------------------------- | ----------------------------------- | ---------------------------------------------- | ---------------------------------------- |
+| **Primary Role**              | All-in-one project & Python manager | Project & dependency manager                   | Built-in virtual environment & installer |
+| **Language / Speed**          | Rust (10–100x faster)               | Python (slower resolution)                     | Python (baseline speed)                  |
+| **Lockfile Support**          | Yes (`uv.lock`)                     | Yes (`poetry.lock`)                            | No (uses `requirements.txt`)             |
+| **Manages Python Versions**   | Yes (replaces `pyenv`)              | No (requires external Python)                  | No (uses existing Python)                |
+| **Standard `pyproject.toml`** | Full PEP 621 standard               | Custom `[tool.poetry]` (plus PEP 621 in v2.0+) | Manual or via `setuptools`               |
+
+### 6.1 Installing `uv`
+```Bash
+brew install uv
+# or
+curl -LsSf https://astral.sh/uv/install.sh | sh
+
+uv self update          # update (curl install)
+brew upgrade uv         # update (brew install)
+```
+
+### 6.2 Project workflow (recommended)
+```bash
+uv init myproject               # new project
+cd myproject
+uv add requests                 # add dependency (creates .venv + uv.lock)
+uv add --dev pytest ruff        # dev dependency
+uv remove requests              # remove
+uv sync                         # install from lockfile
+uv lock --upgrade               # upgrade all locked versions
+uv lock --upgrade-package requests
+uv run python main.py           # run in the project env (no activation needed)
+uv run pytest
+uv tree                         # dependency tree
+```
+
+### 6.3 Python versions
+```bash
+uv python list                  # available/installed
+uv python install 3.12          # install a Python
+uv python pin 3.12              # write .python-version
+uv venv --python 3.12           # create venv with that version
+```
+
+### 6.4 `venv`-style / `pip`-compatible workflow
+```bash
+uv venv                         # creates .venv
+source .venv/bin/activate
+uv pip install requests
+uv pip install -r requirements.txt
+uv pip freeze
+uv pip compile requirements.in -o requirements.txt
+uv pip sync requirements.txt
+```
+
+### 6.5 Scripts and tools
+```bash
+uv run script.py                        # run a script
+uv add --script script.py requests      # inline script dependencies
+uvx ruff check .                        # run a tool without installing (like pipx run)
+uv tool install ruff                    # install a CLI tool globally
+uv tool list
+uv tool upgrade --all
+```
+
+### 6.6 Build/publish
+```bash
+uv build
+uv publish
+```
+
+### 6.7 Golden Rules for `uv`
+To get the most out of **uv**, treat it as an end-to-end project orchestrator rather than just a faster `pip`. Following these core practices prevents environment drift, broken lockfiles, and bloated repositories.
+
+#### 1. Project & Dependency Management
+- **Use `uv add` and `uv remove` instead of `uv pip install`:** For structured projects, always manage dependencies through and . Using `uv pip install` modifies the virtual environment directly without updating your `pyproject.toml` or `uv.lock`, breaking reproducibility.
+- **Commit `uv.lock` to version control:** Always check `uv.lock` into Git alongside `pyproject.toml`. Because `uv.lock` is cross-platform, it guarantees identical dependency versions across macOS, Linux, and Windows.
+- **Pin your Python version with `.python-version`:** Run `uv python pin 3.12` (or your target version) so `uv` automatically downloads and uses the exact same Python interpreter for everyone on the project.
+
+#### 2. Execution & Environment Hygiene
+
+- **Run everything through `uv run`:** Avoid manually activating `.venv` in your terminal. Running `uv run pytest` or `uv run main.py` automatically ensures your virtual environment is created, synced with `uv.lock`, and active for that command.
+- **Never commit `.venv`:** Keep `.venv/` in your `.gitignore` (which `uv init` does by default). Because `uv` caches packages globally and links them near-instantaneously, recreating `.venv` with `uv sync` takes milliseconds.
+- **Keep `uv pip` strictly for legacy workflows:** Reserve the `uv pip` interface for existing projects that are locked into `requirements.txt` files or CI pipelines you cannot yet migrate to `pyproject.toml`.
+
+##### 3. CLI Tools & Standalone Scripts
+
+- **Use `uvx` for global CLI tools:** Never install linters, formatters, or CLI utilities (like `ruff`, `black`, or `httpie`) into your global Python or inside project dependencies unless your team requires a pinned version. Run them ephemerally with `uvx ruff check`.
+- **Use inline metadata for single-file scripts:** For standalone scripts outside a project, run `uv add --script script.py requests` to embed dependencies directly into the script header, then execute it anywhere with `uv run script.py`.
+
+#### 4. Production & CI/CD
+
+- **Enforce strict lockfile syncing in CI/Docker:** Always deploy using `uv sync --frozen` (or `--locked`). This tells `uv` to fail immediately if `uv.lock` is out of sync with `pyproject.toml`, preventing unexpected dependency resolution in production.
+
+---
+## 7. `Poetry`
 Modern Dependency Management.
-### 6.1 Why Poetry When We Have pip?
-pip + `requirements.txt` problems:
+[Poetry](https://python-poetry.org/) is a tool for **dependency management** and **packaging** in Python. It replaces older files like `setup.py`, `requirements.txt`, `setup.cfg`, and `Pipfile` with a single `pyproject.toml` configuration file.
+### 7.1 Why `Poetry` When We Have `pip`?
+`pip` + `requirements.txt` problems:
 ```
   ❌ No separation of dev vs production dependencies
   ❌ requirements.txt can get out of sync
@@ -628,9 +754,9 @@ Poetry advantages:
   ✅ Clean project structure (pyproject.toml)
   ✅ One tool to rule them all
 ```
+**Note:** Poetry ==🔴must be installed globally==.
 
-**Note:** Poetry must be installed globally.
-### 6.2 Installing Poetry
+### 7.2 Installing `Poetry`
 ```bash
 # Mac/Linux:
 curl -sSL https://install.python-poetry.org | python3 -
@@ -644,7 +770,7 @@ source ~/.zshrc
 (Invoke-WebRequest -Uri https://install.python-poetry.org -UseBasicParsing).Content | python -
 ```
 
-### 6.3 The Recommended Alternative: Using `Pipx` (Mac)
+### 7.3 The Recommended ==🟢Alternative==: Using `Pipx` (Mac)
 The official documentation prefers using `pipx` to manage standalone Python applications like Poetry. It isolates the package in its own environment while still utilizing Homebrew safely.
 
 Install `pipx` via `Homebrew`:
@@ -669,7 +795,7 @@ poetry --version
 # Output: Poetry (version 1.7.x)
 ```
 
-### 6.4 Using Poetry
+### 7.4 Using `Poetry`
 
 **Start a new project:**
 ```bash
@@ -783,7 +909,7 @@ my_project/
 └── poetry.lock       ← commit this
 ```
 
-### 6.5 pip vs Poetry
+### 7.5 pip vs Poetry
 | Feature                    | Pip                                          | Poetry                                                 |
 | -------------------------- | -------------------------------------------- | ------------------------------------------------------ |
 | **Primary Role**           | Package Installer                            | Project & Dependency Manager                           |
@@ -811,13 +937,13 @@ Use Poetry when:
 **Reality:** You'll encounter BOTH in jobs. Know both. We'll primarily use Poetry going forward.
 
 ---
-## 7. How to Read Official Documentation?
+## 8. How to Read Official Documentation?
 This Skill is More Valuable Than Any Tutorial.
 Tutorials get outdated. Documentation is always current.
 Senior engineers read docs constantly. Junior engineers avoid docs and get stuck.
 The difference in your growth speed is massive.
 
-### 7.1 The Main Docs You'll Visit Constantly
+### 8.1 The Main Docs You'll Visit Constantly
 
 | Technology | Documentation URL |
 |-----------|-----------------|
@@ -832,7 +958,7 @@ The difference in your growth speed is massive.
 | Redis | [redis.io/docs/](https://redis.io/docs/) |
 
 ---
-### 7.2 How to Read Documentation Effectively
+### 8.2 How to Read Documentation Effectively
 ```
 Step 1: Start with "Getting Started" or "Quickstart"
         Get something running fast.
@@ -862,7 +988,7 @@ Step 6: Check the version
         Python 3.12 docs ≠ Python 3.8 docs
 ```
 
-### 7.3 Practical Exercise
+### 8.3 Practical Exercise
 1. Go to [docs.python.org/3/](https://docs.python.org/3/)
 2. Find the documentation for the "list" type
 3. Find what the `.append()` method does
@@ -872,7 +998,9 @@ Step 6: Check the version
 **This is a skill you practice, not learn once.**
 
 ---
-## Complete Project Structure
+## 9. Python Project Structure
+A modern Python project separates its **source code, tests, documentation, and configuration** into distinct directories, using `pyproject.toml` as the central hub for project metadata and dependencies.
+
 Every project you build should look like this:
 ```python title:project_structure.py
 my_project/

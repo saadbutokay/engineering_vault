@@ -18,7 +18,7 @@ If you get this right:
   ✅ Deployment is predictable
 ```
 
-Use [[Python venv Cheatsheet (macOS)|this]] : Python `venv` Cheatsheet (macOS);
+Use [[Python Virtual Env (macOS) Cheatsheet|this]] : Python `venv` Cheatsheet (macOS);
 
 ---
 ## Setup For This Phase
