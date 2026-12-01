@@ -37,6 +37,22 @@ touch advanced.py
 code .
 ```
 
+Watch [this](https://youtu.be/k0D3MQwLn7A) : Python Iterators;
+Watch [this](https://youtu.be/HnggP09mKpM) : Python `yield` Keyword;
+Watch [this](https://youtu.be/G1lJeEIl05o) : Python Generators;
+Watch [this](https://youtu.be/3tyaO-OE0K0) : Python Decorators;
+Watch [this](https://youtu.be/LffQVBq3P9o) : Context Managers;
+Watch [this](https://youtu.be/V_NXT2-QIlE) : Exception Handling (BroCode);
+Watch [this](https://youtu.be/ZUqGMDppEDs) : Excection Handling (NeuralNine);
+Watch [this](https://youtu.be/PXySDMxOPnI) : File Handling;
+Watch [this](https://youtu.be/wnuBwl2ekmo) : Regular Expression;
+Watch [this](https://youtu.be/UdcPhnNjSEw) : Collections in Python;
+Watch [this](https://youtu.be/FqCV-9vMXFk) : `functools` Python Standard Library;
+Watch [this](https://youtu.be/baZpqVmR488) : `itertools` Python Standard Library;
+Watch [this](https://youtu.be/6KidYEtspNc) : Typing Module;
+Watch [this](https://youtu.be/TAMbq0iRUsA) : Enums;
+
+
 ---
 ## 1. Iterators & Generators
 In Python, **iterators and generators are tools used for memory-efficient, lazy evaluation** of data streams. They allow you to process data one item at a time instead of loading entire datasets into memory at once.
@@ -1069,6 +1085,16 @@ except NotFoundError as e:
 
 ---
 ## 5. File Handling
+**File handling in Python revolves around the built-in `open()` function**, which lets you create, read, update, and close files on your system. The best practice is to pair `open()` with a `with` statement so Python automatically closes the file and frees system resources when you are done.
+
+When calling `open(filename, mode)`, the mode dictates what you can do with the file:
+
+| Mode  | Description            | Behavior if File Doesn't Exist | Behavior if File Exists  |
+| ----- | ---------------------- | ------------------------------ | ------------------------ |
+| `'r'` | **Read** (default)     | Raises `FileNotFoundError`     | Opens for reading        |
+| `'w'` | **Write**              | Creates a new file             | Overwrites all content   |
+| `'a'` | **Append**             | Creates a new file             | Adds new data to the end |
+| `'x'` | **Exclusive creation** | Creates a new file             | Raises `FileExistsError` |
 
 ```python
 import json
@@ -1217,6 +1243,7 @@ os.remove("users.csv")
 ---
 
 ## 6. Regular Expressions
+Regular expressions (regex) in Python are handled through the built-in **`re` module**, which lets you search, validate, extract, and manipulate text based on specific patterns.
 
 ```python
 import re
@@ -1354,6 +1381,22 @@ print(lines_starting_with)  # ['Hello', 'World', 'Python']
 ---
 
 ## 7. Collections Module
+The **`collections` module** in Python's standard library ==provides **specialized container datatypes**== that offer high-performance, feature-rich alternatives to built-in containers like `dict`, `list`, `set`, and `tuple`.
+
+Because it is built directly into Python, you can use it immediately via `import collections` without installing external packages.
+
+**Core Data Types:**
+
+| Container                                  | Purpose                                                                                      | Built-in Alternative  |
+| ------------------------------------------ | -------------------------------------------------------------------------------------------- | --------------------- |
+| **`Counter`**                              | Counts hashable objects (acts like a bag or multiset).                                       | `dict`                |
+| **`defaultdict`**                          | Supplies a default value for missing keys via a factory function.                            | `dict`                |
+| **`deque`**                                | Double-ended queue with O(1) fast appends and pops from both ends.                           | `list`                |
+| **`namedtuple()`**                         | Factory function creating tuple subclasses with named, readable fields.                      | `tuple`               |
+| **`OrderedDict`**                          | Dictionary subclass with specialized methods for reordering keys (`move_to_end`, `popitem`). | `dict`                |
+| **`ChainMap`**                             | Groups multiple dictionaries into a single, searchable view without merging them.            | `dict`                |
+| **`UserDict` / `UserList` / `UserString`** | Wrappers that make it easier to subclass and customize standard types.                       | `dict`, `list`, `str` |
+
 
 ```python
 from collections import Counter, defaultdict, OrderedDict, namedtuple, deque
@@ -1520,6 +1563,19 @@ print(f"Recent: {list(recent_requests)}")  # Always keeps last 5 requests
 ---
 
 ## 8. `Functools` Module
+In Python, **"func tool"** usually refers to the built-in **`functools` module**, a standard library collection of higher-order functions that act on or return other function.
+
+**Most Useful `functools` Utilities:**
+
+| Tool                        | Purpose                                                                                                             | Common Use Case                                                                                           |
+| --------------------------- | ------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
+| **`@lru_cache` / `@cache`** | Saves (memoizes) function results in memory so repeated calls with the same arguments return instantly.             | Speeding up recursive algorithms (like Fibonacci) or expensive API/database lookups.                      |
+| **`partial()`**             | "Freezes" some of a function's arguments to create a new, simpler function with fewer parameters.                   | Pre-configuring callbacks, math functions, or repetitive API calls.                                       |
+| **`@wraps`**                | Copies the original function's name and docstring onto a wrapper function.                                          | Writing custom decorators without losing the decorated function's metadata.                               |
+| **`reduce()`**              | Applies a two-argument function cumulatively to items in a sequence to collapse it into a single value.             | Calculating cumulative products or folding complex nested data.                                           |
+| **`@cached_property`**      | Computes a class method once on first access and caches it as a regular attribute for the object's lifetime.        | Expensive data-loading attributes inside classes.                                                         |
+| **`@singledispatch`**       | Turns a function into a generic function that runs different code depending on the data type of its first argument. | Function overloading across different input types (e.g., handling `int`, `list`, and `dict` differently). |
+| **`@total_ordering`**       | Automatically fills in missing comparison methods (`<`, `<=`, `>`, `>=`) if you define `__eq__` and just one other. | Making custom classes sortable with minimal boilerplate code.                                             |
 
 ```python
 from functools import lru_cache, partial, wraps, reduce, cached_property
@@ -1643,6 +1699,7 @@ print(merged)
 ---
 
 ## 9. `Itertools` Module
+**`itertools`** is a built-in Python standard library module that provides fast, memory-efficient tools for creating and manipulating iterators. Because it relies on lazy evaluation, it computes items on the fly rather than storing entire sequences in memory.
 
 ```python
 import itertools
@@ -1756,6 +1813,9 @@ print(list(itertools.zip_longest(a, b, fillvalue=None)))
 ---
 
 ## 10. Typing Module
+Python's built-in **`typing` module** (introduced in Python 3.5) provides runtime support and a standard vocabulary for type hints, allowing developers to annotate expected data types for variables, function parameters, and return values.
+
+Python remains a dynamically typed language—type annotations are not enforced at runtime. Instead, they are used by static type checkers (like `mypy` or `Pyright`), IDEs, and linters to catch bugs before execution, improve autocomplete, and serve as self-documenting code.
 
 ```python
 from typing import (
@@ -1891,6 +1951,7 @@ if TYPE_CHECKING:
 ---
 
 ## 11. Enums
+An **`Enum` (enumeration) in Python** is a special class from the built-in [`enum`](https://docs.python.org/3/library/enum.html) used to bind symbolic names to unique, constant values. Enums improve code readability, group related constants, and prevent bugs caused by invalid or misspelled values.
 
 ```python
 from enum import Enum, IntEnum, Flag, auto
@@ -2029,7 +2090,6 @@ print(status.next_status())     # None
 ---
 
 ## 12. Python 3.10+ Features
-
 ```python
 # ─────────────────────────────────────────
 # WALRUS OPERATOR := (Python 3.8+)
@@ -2144,7 +2204,6 @@ print(route_request(req3))  # Get user 42
 ```
 
 ---
-
 ## Visual Summary
 
 ```
