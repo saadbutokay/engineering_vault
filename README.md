@@ -14,6 +14,7 @@ Have fun.
 All the things that this repo has!
 ### Languages
 1. [[Python Lang]]
+2. [[JavaScript Lang]]
 
 ### Data Structures & Algorithms
 1. [[Python DSA]]
