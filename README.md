@@ -16,10 +16,13 @@ All the things that this repo has!
 1. [[Python Lang]]
 
 ### Data Structures & Algorithms
-1. [[DSA with Python]]
+1. [[Python DSA]]
+
+### Asynchronous Program & Concurrency 
+1. [[Python Async & Concurrency]]
 
 ### Frameworks
-1. [[Django]]
+1. [[Python's Django]]
 
 ---
 # Interesting fact on ReadMe

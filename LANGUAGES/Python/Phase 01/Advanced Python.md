@@ -52,7 +52,6 @@ Watch [this](https://youtu.be/baZpqVmR488) : `itertools` Python Standard Library
 Watch [this](https://youtu.be/6KidYEtspNc) : Typing Module;
 Watch [this](https://youtu.be/TAMbq0iRUsA) : Enums;
 
-
 ---
 ## 1. Iterators & Generators
 In Python, **iterators and generators are tools used for memory-efficient, lazy evaluation** of data streams. They allow you to process data one item at a time instead of loading entire datasets into memory at once.

@@ -24,21 +24,3 @@
 6. [[Virtual Environments]]
 
 ---
-## PHASE 2: ASYNC PROGRAMMING & CONCURRENCY
-*"Handle thousands of requests, Study these after DSA & Frameworks."*
-
-1. [[Asyncio Fundamentals]]
-2. [[Async Database Operations]]
-3. [[Threading vs Multiprocessing vs Async]]
-4. [[Async HTTP Clients]]
-
----
-## PHASE 3: TESTING & CODE QUALITY
-*"Write code that doesn't break."*
-
-1. [[pytest Fundamentals]]
-2. [[Unit Testing & Mocking]]
-3. [[Integration Testing]]
-4. [[Test Coverage, CICD Pipeline & Load Testing]]
-
----
