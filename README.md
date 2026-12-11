@@ -13,16 +13,22 @@ Have fun.
 ## Contents
 All the things that this repo has!
 ### Languages
-1. [[Python Lang]]
-2. [[JavaScript Lang]]
+
+1. [[Python Language]]
+2. [[JavaScript Language]]
 
 ### Data Structures & Algorithms
+
 1. [[Python DSA]]
 
-### Asynchronous Program & Concurrency 
-1. [[Python Async & Concurrency]]
+### Databases
+
+1. [[MySQL]]
+2. [[OracleSQL]]
+3. [[PostgreSQL]]
 
 ### Frameworks
+
 1. [[Python's Django]]
 
 ---

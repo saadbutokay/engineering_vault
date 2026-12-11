@@ -1,10 +1,10 @@
 ## 1. `venv` (built-in)
 ```bash
 # Create
-python3 -m venv .venv
+python3 -m venv venv
 
 # Activate (zsh/bash)
-source .venv/bin/activate
+source venv/bin/activate
 
 # Deactivate
 deactivate
@@ -20,13 +20,13 @@ pip freeze > requirements.txt
 python -m pip install --upgrade pip
 
 # Delete env
-rm -rf .venv
+rm -rf venv
 ```
 
 **Tips:**
 - Use `python3` on Mac. Plain `python` may not exist until the venv is active.
-- Specific version: `python3.12 -m venv .venv` (requires that version to be installed).
-- Add `.venv/` to `.gitignore`.
+- Specific version: `python3.12 -m venv venv` (requires that version to be installed).
+- Add `venv/` to `.gitignore`.
 
 ---
 ## 2. `uv` (fast, all-in-one)

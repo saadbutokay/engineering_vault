@@ -41,10 +41,10 @@ Watch [this](https://youtu.be/k0D3MQwLn7A) : Python Iterators;
 Watch [this](https://youtu.be/HnggP09mKpM) : Python `yield` Keyword;
 Watch [this](https://youtu.be/G1lJeEIl05o) : Python Generators;
 Watch [this](https://youtu.be/3tyaO-OE0K0) : Python Decorators;
+Watch [this](https://youtu.be/PXySDMxOPnI) : File Handling;
 Watch [this](https://youtu.be/LffQVBq3P9o) : Context Managers;
 Watch [this](https://youtu.be/V_NXT2-QIlE) : Exception Handling (BroCode);
 Watch [this](https://youtu.be/ZUqGMDppEDs) : Excection Handling (NeuralNine);
-Watch [this](https://youtu.be/PXySDMxOPnI) : File Handling;
 Watch [this](https://youtu.be/wnuBwl2ekmo) : Regular Expression;
 Watch [this](https://youtu.be/UdcPhnNjSEw) : Collections in Python;
 Watch [this](https://youtu.be/FqCV-9vMXFk) : `functools` Python Standard Library;
@@ -112,7 +112,6 @@ print(next(counter2))   # 3
 In Python, a **generator** is a special type of function that returns an iterable **generator object**. Unlike regular functions that calculate an entire dataset and return it all at once, generators use the **`yield` keyword** to produce values **one at a time, on demand**.
 
 Because they generate data dynamically instead of storing the entire sequence in memory, they are incredibly **memory-efficient** and are the industry-standard choice for handling large files, data streams, or infinite loops.
-
 ```python title:generators.py
 # Generators are functions that YIELD values one at a time
 # instead of computing everything and returning a list
@@ -175,7 +174,8 @@ except StopIteration:
 ```
 
 ### Why Generators?
-Memory Efficiency.
+Memory Efficiency. You should use generators in Python primarily for **memory efficiency and lazy evaluation**, allowing your code to produce and process data one item at a time instead of storing an entire sequence in RAM.
+
 ```python
 import sys
 # ─────────────────────────────────────────
@@ -199,7 +199,10 @@ print(sys.getsizeof(numbers_list))  # ~8,697,456 bytes (~8MB)
 print(sys.getsizeof(numbers_gen))   # 112 bytes (!!!)
 
 # The generator holds NO data — just knows HOW to produce it
+```
 
+**Backend Use:**
+```python
 # ─────────────────────────────────────────
 # REAL BACKEND USE: Processing large datasets
 # ─────────────────────────────────────────
@@ -574,7 +577,187 @@ except Exception as e:
 ```
 
 ---
-## 3. Context Managers
+## 3. File Handling
+**File handling in Python revolves around the built-in `open()` function**, which lets you create, read, update, and close files on your system. The best practice is to pair `open()` with a `with` statement so Python automatically closes the file and frees system resources when you are done.
+
+When calling `open(filename, mode)`, the mode dictates what you can do with the file:
+
+| Mode  | Description            | Behavior if File Doesn't Exist | Behavior if File Exists  |
+| ----- | ---------------------- | ------------------------------ | ------------------------ |
+| `'r'` | **Read** (default)     | Raises `FileNotFoundError`     | Opens for reading        |
+| `'w'` | **Write**              | Creates a new file             | Overwrites all content   |
+| `'a'` | **Append**             | Creates a new file             | Adds new data to the end |
+| `'x'` | **Exclusive creation** | Creates a new file             | Raises `FileExistsError` |
+
+### Imported Libraries
+```python
+import csv
+import json
+from pathlib import Path
+```
+These three standard library imports form the core toolkit for **modern, cross-platform file handling and structured data conversion in Python**.
+
+**What Each Module Does:**
+- **`pathlib.Path`** - Provides an object-oriented way to build file paths safely across Windows, macOS, and Linux using the `/` operator (e.g., `Path("data") / "file.json"`).
+
+- **`json`** - Parses JSON files or strings into native Python dictionaries and lists (`json.load` / `json.loads`), and serializes Python objects back into JSON (`json.dump` / `json.dumps`).
+
+- **`csv`** - Reads and writes tabular data cleanly without manual string splitting, typically using `csv.DictReader` and `csv.DictWriter` to map rows directly to dictionaries.
+
+### Text Files
+```python
+# ─────────────────────────────────────────
+# TEXT FILES
+# ─────────────────────────────────────────
+# Write
+with open("data.txt", "w") as f:
+    f.write("Line 1\n")
+    f.write("Line 2\n")
+    f.writelines(["Line 3\n", "Line 4\n"])
+
+# Read all at once
+with open("data.txt", "r") as f:
+    content = f.read()
+    print(content)
+
+# Read line by line (memory efficient for large files)
+with open("data.txt", "r") as f:
+    for line in f:
+        print(line.strip())
+
+# Read all lines into list
+with open("data.txt", "r") as f:
+    lines = f.readlines()  # ['Line 1\n', 'Line 2\n', ...]
+
+# Append to file
+with open("data.txt", "a") as f:
+    f.write("Line 5\n")
+
+# File modes:
+# "r"  → read (default)
+# "w"  → write (overwrites!)
+# "a"  → append
+# "rb" → read binary
+# "wb" → write binary
+# "r+" → read + write
+```
+
+### `json` Files
+```python
+import json
+# ─────────────────────────────────────────
+# JSON FILES — you'll use this ALL the time
+# ─────────────────────────────────────────
+# Writing JSON
+data = {
+    "users": [
+        {"id": 1, "name": "Alice", "email": "alice@test.com"},
+        {"id": 2, "name": "Bob", "email": "bob@test.com"},
+    ],
+    "total": 2,
+    "page": 1
+}
+
+with open("data.json", "w") as f:
+    json.dump(data, f, indent=2)  # indent makes it pretty
+
+# Reading JSON
+with open("data.json", "r") as f:
+    loaded = json.load(f)
+    print(loaded["users"][0]["name"])  # Alice
+
+# JSON to/from string (not file)
+json_string = json.dumps(data, indent=2)  # dict → string
+parsed = json.loads(json_string)          # string → dict
+
+# Handling non-serializable types
+from datetime import datetime
+
+class DateTimeEncoder(json.JSONEncoder):
+    def default(self, obj):
+        if isinstance(obj, datetime):
+            return obj.isoformat()
+        return super().default(obj)
+
+data_with_date = {"name": "Alice", "created_at": datetime.now()}
+json_str = json.dumps(data_with_date, cls=DateTimeEncoder)
+print(json_str)
+```
+
+### `csv` Files
+```python
+import csv
+# ─────────────────────────────────────────
+# CSV FILES — common for data export/import
+# ─────────────────────────────────────────
+# Writing CSV
+users = [
+    {"name": "Alice", "email": "alice@test.com", "age": 25},
+    {"name": "Bob", "email": "bob@test.com", "age": 30},
+]
+
+with open("users.csv", "w", newline="") as f:
+    writer = csv.DictWriter(f, fieldnames=["name", "email", "age"])
+    writer.writeheader()
+    writer.writerows(users)
+
+# Reading CSV
+with open("users.csv", "r") as f:
+    reader = csv.DictReader(f)
+    for row in reader:
+        print(dict(row))
+```
+
+### `pathlib` Files
+```python
+from pathlib import Path
+# ─────────────────────────────────────────
+# pathlib — modern file path handling
+# ─────────────────────────────────────────
+
+# Create path objects
+base = Path(".")
+data_dir = base / "data"       # / operator joins paths
+log_file = data_dir / "app.log"
+
+print(log_file)        # data/app.log
+print(log_file.suffix) # .log
+print(log_file.stem)   # app
+print(log_file.parent) # data
+print(log_file.name)   # app.log
+
+# Create directories
+data_dir.mkdir(exist_ok=True)  # create if doesn't exist
+
+# Check existence
+print(data_dir.exists())   # True
+print(log_file.exists())   # False
+
+# List directory contents
+for path in Path(".").iterdir():
+    if path.is_file():
+        print(f"File: {path.name}")
+    elif path.is_dir():
+        print(f"Dir: {path.name}/")
+
+# Find all Python files recursively
+python_files = list(Path(".").rglob("*.py"))
+print(python_files)
+
+# Read/write with Path
+log_file.write_text("Application started\n")
+content = log_file.read_text()
+print(content)
+
+# Cleanup
+import os
+os.remove("data.txt")
+os.remove("data.json")
+os.remove("users.csv")
+```
+
+---
+## 4. Context Managers
 Context managers handle SETUP and TEARDOWN automatically. They guarantee cleanup even if an error occurs.
 In Python, a **context manager** is an object that allocates and releases resources precisely when you need them. They are most commonly used via the **`with` statement**, which guarantees that setup and cleanup actions are performed automatically, even if errors or exceptions occur inside the block.
 
@@ -826,7 +1009,7 @@ with ExitStack() as stack:
 |**State Tracking**|Difficult to track complex state across steps.|Easy; values can be stored inside `self` attributes.|
 
 ---
-## 4. Exception Handling
+## 5. Exception Handling
 **Exception handling in Python** allows a program to deal with unexpected runtime errors without crashing. It provides a controlled pathway to detect errors, manage them gracefully, and let your program resume execution. Python uses **four primary blocks (`try`, `except`, `else`, `finally`)** and the **`raise` keyword** to manage exceptions.
 ### `try`, `except`, `else`, `finally`
 Here is how the four main keywords work together:
@@ -1083,164 +1266,6 @@ except NotFoundError as e:
 - **Organize Your Code:** For larger projects, keep all custom error classes together in a dedicated file like `errors.py` or `exceptions.py` to keep your codebase organized.
 
 ---
-## 5. File Handling
-**File handling in Python revolves around the built-in `open()` function**, which lets you create, read, update, and close files on your system. The best practice is to pair `open()` with a `with` statement so Python automatically closes the file and frees system resources when you are done.
-
-When calling `open(filename, mode)`, the mode dictates what you can do with the file:
-
-| Mode  | Description            | Behavior if File Doesn't Exist | Behavior if File Exists  |
-| ----- | ---------------------- | ------------------------------ | ------------------------ |
-| `'r'` | **Read** (default)     | Raises `FileNotFoundError`     | Opens for reading        |
-| `'w'` | **Write**              | Creates a new file             | Overwrites all content   |
-| `'a'` | **Append**             | Creates a new file             | Adds new data to the end |
-| `'x'` | **Exclusive creation** | Creates a new file             | Raises `FileExistsError` |
-
-```python
-import json
-import csv
-from pathlib import Path
-
-# ─────────────────────────────────────────
-# TEXT FILES
-# ─────────────────────────────────────────
-# Write
-with open("data.txt", "w") as f:
-    f.write("Line 1\n")
-    f.write("Line 2\n")
-    f.writelines(["Line 3\n", "Line 4\n"])
-
-# Read all at once
-with open("data.txt", "r") as f:
-    content = f.read()
-    print(content)
-
-# Read line by line (memory efficient for large files)
-with open("data.txt", "r") as f:
-    for line in f:
-        print(line.strip())
-
-# Read all lines into list
-with open("data.txt", "r") as f:
-    lines = f.readlines()  # ['Line 1\n', 'Line 2\n', ...]
-
-# Append to file
-with open("data.txt", "a") as f:
-    f.write("Line 5\n")
-
-# File modes:
-# "r"  → read (default)
-# "w"  → write (overwrites!)
-# "a"  → append
-# "rb" → read binary
-# "wb" → write binary
-# "r+" → read + write
-
-# ─────────────────────────────────────────
-# JSON FILES — you'll use this ALL the time
-# ─────────────────────────────────────────
-# Writing JSON
-data = {
-    "users": [
-        {"id": 1, "name": "Alice", "email": "alice@test.com"},
-        {"id": 2, "name": "Bob", "email": "bob@test.com"},
-    ],
-    "total": 2,
-    "page": 1
-}
-
-with open("data.json", "w") as f:
-    json.dump(data, f, indent=2)  # indent makes it pretty
-
-# Reading JSON
-with open("data.json", "r") as f:
-    loaded = json.load(f)
-    print(loaded["users"][0]["name"])  # Alice
-
-# JSON to/from string (not file)
-json_string = json.dumps(data, indent=2)  # dict → string
-parsed = json.loads(json_string)          # string → dict
-
-# Handling non-serializable types
-from datetime import datetime
-
-class DateTimeEncoder(json.JSONEncoder):
-    def default(self, obj):
-        if isinstance(obj, datetime):
-            return obj.isoformat()
-        return super().default(obj)
-
-data_with_date = {"name": "Alice", "created_at": datetime.now()}
-json_str = json.dumps(data_with_date, cls=DateTimeEncoder)
-print(json_str)
-
-# ─────────────────────────────────────────
-# CSV FILES — common for data export/import
-# ─────────────────────────────────────────
-# Writing CSV
-users = [
-    {"name": "Alice", "email": "alice@test.com", "age": 25},
-    {"name": "Bob", "email": "bob@test.com", "age": 30},
-]
-
-with open("users.csv", "w", newline="") as f:
-    writer = csv.DictWriter(f, fieldnames=["name", "email", "age"])
-    writer.writeheader()
-    writer.writerows(users)
-
-# Reading CSV
-with open("users.csv", "r") as f:
-    reader = csv.DictReader(f)
-    for row in reader:
-        print(dict(row))
-
-# ─────────────────────────────────────────
-# pathlib — modern file path handling
-# ─────────────────────────────────────────
-from pathlib import Path
-
-# Create path objects
-base = Path(".")
-data_dir = base / "data"       # / operator joins paths
-log_file = data_dir / "app.log"
-
-print(log_file)        # data/app.log
-print(log_file.suffix) # .log
-print(log_file.stem)   # app
-print(log_file.parent) # data
-print(log_file.name)   # app.log
-
-# Create directories
-data_dir.mkdir(exist_ok=True)  # create if doesn't exist
-
-# Check existence
-print(data_dir.exists())   # True
-print(log_file.exists())   # False
-
-# List directory contents
-for path in Path(".").iterdir():
-    if path.is_file():
-        print(f"File: {path.name}")
-    elif path.is_dir():
-        print(f"Dir: {path.name}/")
-
-# Find all Python files recursively
-python_files = list(Path(".").rglob("*.py"))
-print(python_files)
-
-# Read/write with Path
-log_file.write_text("Application started\n")
-content = log_file.read_text()
-print(content)
-
-# Cleanup
-import os
-os.remove("data.txt")
-os.remove("data.json")
-os.remove("users.csv")
-```
-
----
-
 ## 6. Regular Expressions
 Regular expressions (regex) in Python are handled through the built-in **`re` module**, which lets you search, validate, extract, and manipulate text based on specific patterns.
 
