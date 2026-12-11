@@ -1,4 +1,4 @@
-a**Python is a high-level, general-purpose programming language** that emphasizes clean, human-readable code. Created by [Guido van Rossum](https://en.wikipedia.org/wiki/Guido_van_Rossum) and first released in 1991, it operates as an interpreted language, meaning code is executed line-by-line rather than needing a separate compilation step. Because it reads similarly to English, Python dramatically cuts down development time and is widely considered the best language for coding beginners.
+**Python is a high-level, general-purpose programming language** that emphasizes clean, human-readable code. Created by [Guido van Rossum](https://en.wikipedia.org/wiki/Guido_van_Rossum) and first released in 1991, it operates as an interpreted language, meaning code is executed line-by-line rather than needing a separate compilation step. Because it reads similarly to English, Python dramatically cuts down development time and is widely considered the best language for coding beginners.
 
 **Target version:** Python3 3.12 or newer.
 

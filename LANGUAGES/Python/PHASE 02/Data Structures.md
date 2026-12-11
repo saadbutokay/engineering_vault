@@ -36,7 +36,6 @@ O(2ⁿ)     = exponential → unusable for large n (terrible)
 ```
 
 **Visualizing growth:**
-
 ```
 n = number of items
 
@@ -61,7 +60,6 @@ THIS is why data structures matter.
 ```
 
 ---
-
 ## Setup
 
 ```bash
@@ -74,11 +72,9 @@ code .
 ```
 
 ---
-
 ## 1. Arrays / Lists (Dynamic Arrays)
 
 ### What is an Array?
-
 ```
 An array stores elements in CONTIGUOUS memory locations.
 Each element sits right next to the previous one.
@@ -97,7 +93,6 @@ Why contiguous?
 ```
 
 ### Python Lists ARE Dynamic Arrays
-
 ```python
 # ds.py
 
@@ -133,7 +128,6 @@ for i in range(20):
 ```
 
 ### Time Complexity of List Operations
-
 ```python
 # ─────────────────────────────────────────
 # O(1) OPERATIONS — constant time
@@ -183,7 +177,6 @@ sub = items[1:4]        # O(k)
 ```
 
 ### Demonstrating the Difference
-
 ```python
 def measure_time(func, *args):
     start = time.perf_counter()
@@ -203,7 +196,6 @@ print(f"O(n) search for 999999:   {t2:.4f}ms")
 ```
 
 ### Implementing a Dynamic Array from Scratch
-
 ```python
 class DynamicArray:
     """
