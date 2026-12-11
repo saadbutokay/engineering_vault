@@ -54,7 +54,7 @@
 **Practice:** build a counter with closures, write your own `map` and `filter`
 
 ---
-## Stage 4: The DOM and Browser (1 week)
+## Stage 4: The DOM and Browser
 Keep this practical, since React abstracts most of it.
 
 - What the DOM is (a tree of nodes)
@@ -85,7 +85,7 @@ This is the most important stage.
 **Project:** a weather or movie search app using a public API, with loading and error states
 
 ---
-## Stage 6: Modern and Advanced JS (1-2 weeks)
+## Stage 6: Modern and Advanced JS
 
 - **ES Modules:** `import`/`export`, default vs named exports
 - **Classes:** constructors, methods, `extends`, `super`, getters/setters, private fields (`#`)

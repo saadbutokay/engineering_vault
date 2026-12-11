@@ -3,7 +3,7 @@ a**Python is a high-level, general-purpose programming language** that emphasize
 **Target version:** Python3 3.12 or newer.
 
 ---
-## PHASE 0: FOUNDATIONS
+## PHASE 00: FOUNDATIONS
 *"Learn to think like a programmer."*
 
 1. [[Prerequisite Briefing]]
@@ -13,7 +13,7 @@ a**Python is a high-level, general-purpose programming language** that emphasize
 5. [[Git & Version Control]]
 
 ---
-## PHASE 1: PYTHON CORE
+## PHASE 01: PYTHON CORE
 *"Master the language deeply."*
 
 1. [[Python Basics]]
@@ -22,5 +22,31 @@ a**Python is a high-level, general-purpose programming language** that emphasize
 4. [[Advanced Python]]
 5. [[Python Internals]]
 6. [[Virtual Environments]]
+
+---
+## PHASE 02 : DATA STRUCTURES & ALGORITHMS
+*"Learn when to use what!"*
+
+1. [[Data Structures]]
+2. [[Algorithms]]
+3. [[Python-Specific Efficiency]]
+
+---
+## PHASE 03 : ASYNC PROGRAMMING & CONCURRENCY
+*"Learn the core mental models!"*
+
+1. [[Asyncio Fundamentals]]
+2. [[Async Database Operations]]
+3. [[Threading vs Multiprocessing vs Async]]
+4. [[Async HTTP Clients]]
+
+---
+## PHASE 04 : TESTING & CODE QUALITY
+*"Test your codes what they can handle."*
+
+1. [[pytest Fundamentals]]
+2. [[Unit Testing & Mocking]]
+3. [[Integration Testing]]
+4. [[Test Coverage, CICD Pipeline & Load Testing]]
 
 ---
