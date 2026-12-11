@@ -17,10 +17,6 @@ All the things that this repo has!
 1. [[Python Language]]
 2. [[JavaScript Language]]
 
-### Data Structures & Algorithms
-
-1. [[Python DSA]]
-
 ### Databases
 
 1. [[MySQL]]
@@ -30,6 +26,7 @@ All the things that this repo has!
 ### Frameworks
 
 1. [[Python's Django]]
+2. [[JavaScript's React]]
 
 ---
 # Interesting fact on ReadMe
