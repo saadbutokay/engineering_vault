@@ -1,98 +1,208 @@
 **Django is a high-level, open-source Python web framework designed for rapid development, secure design, and clean architectural paradigms**. Maintained by the [Django Software Foundation](https://www.djangoproject.com/foundation/), it adheres to a **"batteries-included" philosophy**, meaning it provides nearly everything a developer needs to build an application out of the box without relying heavily on third-party plugins.
 
-**Target version:** Django 5.2 LTS or newer, with Django 6.0 features flagged. Each note that uses a version-specific feature names the minimum Django version and the alternative on 5.2 LTS.
-
-**Python version:** 3.12 or newer, which both Django 5.2 and Django 6.0 support.
+**Target version:** Django 5.2 LTS or newer, on Python 3.12+
 
 ---
-## PREREQUISITES
+## Before You Start
+*"Study these properly before starting django."*
 
-1. [[Django's Prerequisites]]
-
----
-## PHASE 01: DJANGO CORE - THE BATTERIES-INCLUDED FRAMEWORK
-_"Build secure, scalable, full-featured web applications."_
-
-1. [[Databases, HTML Basics & JSON]]
-2. [[Django Fundamentals & Architecture]]
-3. [[Templates & Static Files]]
-4. [[Models, ORM & Migrations]]
-5. [[The Django Admin Interface]]
-6. [[Forms, Validation & Security]]
-7. [[Authentication, Authorization & Custom User Models]]
-8. [[Class-Based Views, Middleware & Signals]]
+- **OOP**
+- **Functions & Scope**
+- **Virtual environments**
+- **Git basics**
+- **How the internet works**
 
 ---
-## PHASE 02: DJANGO REST FRAMEWORK (DRF) - INDUSTRIAL API DEVELOPMENT
-_"Decouple the backend and build modern, production-grade JSON REST APIs."_
+## PHASE 00: WEB FOUNDATIONS
+_"Understand what Django is actually abstracting."_
 
-### 3.1 REST API Fundamentals & Serialization
-
-- **Why DRF?** Moving from returning HTML Templates to returning pure JSON for React, Vue, Mobile apps, and third-party integrations
-- **Serializers (`serializers.Serializer`):** Converting complex Python objects/Models ↔↔ JSON and validating incoming JSON payloads
-- **ModelSerializers (`serializers.ModelSerializer`):** Rapidly building serializers from Models, `read_only_fields`, `extra_kwargs`, and custom `SerializerMethodField`
-- **Nested Serializers:** Representing ForeignKey and ManyToMany relationships in JSON (handling nested reads and custom `.create()` / `.update()` for nested writes)
-
-### 3.2 DRF Views, ViewSets & Routers
-
-- **Level 1 — Function-Based API Views:** `@api_view` decorator, DRF's `Request` (`request.data`, `request.query_params`) and `Response` objects, and explicit HTTP `status` codes
-- **Level 2 — Class-Based API Views:** `APIView`, Generic Views (`ListCreateAPIView`, `RetrieveUpdateDestroyAPIView`), and DRF Mixins
-- **Level 3 — ViewSets & Routers:** `ViewSet`, `ModelViewSet`, `ReadOnlyModelViewSet`, adding custom endpoints with the `@action` decorator, and automatic URL generation with `DefaultRouter`
-
-### 3.3 API Authentication & Permissions
-
-- **Stateful vs Stateless Auth:** Session Authentication vs Token Authentication
-- **JWT (JSON Web Tokens):** Implementing `djangorestframework-simplejwt` (Access Tokens, Refresh Tokens, Token Rotation, and Blacklisting)
-- **DRF Permissions:** Built-in classes (`AllowAny`, `IsAuthenticated`, `IsAdminUser`, `IsAuthenticatedOrReadOnly`)
-- **Custom Object-Level Permissions:** Writing `BasePermission` classes (`has_permission` and `has_object_permission`, e.g., `IsOwnerOrReadOnly`)
-
-### 3.4 Advanced API Features (Production Standards)
-
-- **Filtering, Searching & Ordering:** Using `django-filter` (`DjangoFilterBackend`), `SearchFilter`, and `OrderingFilter`
-- **Pagination:** `PageNumberPagination`, `LimitOffsetPagination`, and `CursorPagination` (for massive datasets)
-- **Throttling & Rate Limiting:** Protecting endpoints from abuse and DDoS (`AnonRateThrottle`, `UserRateThrottle`, `ScopedRateThrottle`, and custom throttle rates)
-- **API Versioning & OpenAPI Documentation:** Versioning strategies and auto-generating interactive Swagger UI / Redoc documentation using `drf-spectacular`
+1. [[HTTP in Depth]]
+2. [[Client-Server Model and Request-Response Lifecycle]]
+3. [[HTML and CSS Essentials]]
+4. [[Basic SQL]]
+5. [[Intro to REST]]
+6. [[Browser DevTools Network Tab]]
 
 ---
-## PHASE 03: PRODUCTION & INDUSTRIAL DJANGO
-_"Take your Django application from `localhost` to handling real-world scale."_
+## PHASE 01: DJANGO CORE
+_"Learn the MVT mental model."_
 
-### 4.1 Database Optimization & PostgreSQL
+- Project setup (`venv`, `django-admin startproject`, `startapp`)
+- Project vs. app structure
+- MVT architecture (Model-View-Template)
+- `settings.py` deep dive (`INSTALLED_APPS`, `MIDDLEWARE`, `DATABASES`)
+- URL routing (`path`, `re_path`, `include`, named URLs, `reverse`)
+- Function-based views (FBVs)
+- Request and response objects
+- Django Template Language (variables, tags, filters, inheritance, includes)
+- Static files and media files
+- Environment variables and settings split (dev/prod), using `django-environ` or `python-decouple`
 
-- **PostgreSQL Setup:** Moving from development SQLite to production PostgreSQL using `psycopg` (v3)
-- **The N+1 Query Problem:** Detecting query bottlenecks with `django-debug-toolbar` and eliminating them with **`select_related()`** (JOINs for ForeignKeys/OneToOne) and **`prefetch_related()`** (separate queries for ManyToMany/Reverse lookups)
-- **Database Transactions & Concurrency:** Ensuring atomic operations with `@transaction.atomic` and preventing race conditions with `select_for_update()`
-- **Query & Index Optimization:** Adding database indexes (`models.Index`), partial indexes, and reducing memory overhead with `.values()`, `.values_list()`, `.only()`, `.defer()`, and `.iterator()`
-
-### 4.2 Caching & Asynchronous Background Tasks
-
-- **Caching with Redis:** Configuring `django-redis`, low-level cache API (`cache.get`, `cache.set`), view-level caching (`@cache_page`), and cache invalidation strategies
-- **Background Jobs with Celery & Redis:** Setting up Celery workers to offload slow operations (sending emails, generating reports, webhook delivery, image processing) outside the HTTP request/response cycle
-- **Scheduled Tasks:** Running periodic cron-like jobs with `celery-beat`
-
-### 4.3 Testing & Code Quality
-
-- **Testing Framework:** Writing automated tests using Django's `TestCase` and **`pytest-django`**
-- **Comprehensive Test Coverage:** Testing Models, Forms, Custom Permissions, Celery tasks, and DRF API Endpoints (`APIClient`)
-- **Test Data Generation:** Replacing brittle fixtures with dynamic factories using `factory_boy` and `Faker`
-- **Mocking:** Using `unittest.mock` (`patch`, `MagicMock`) to mock third-party APIs and external services during tests
-
-### 4.4 Security, Architecture & Deployment
-
-- **Environment Variables & Secrets:** Managing configuration securely using `django-environ` (12-Factor App methodology)
-- **Split Settings Architecture:** Organizing `settings/base.py`, `settings/local.py`, `settings/staging.py`, and `settings/production.py`
-- **Service Layer Pattern:** Keeping views and serializers thin by extracting complex business logic into a dedicated `services.py` / `selectors.py` layer
-- **Production Security Checklist:** `DEBUG = False`, `ALLOWED_HOSTS`, CORS (`django-cors-headers`), HTTPS/SSL enforcement (`SECURE_SSL_REDIRECT`, `HSTS`), secure cookies, XSS, and SQL injection prevention
-- **Production Serving & Docker:** Running Django with `Gunicorn` / `Uvicorn`, serving static files via `WhiteNoise` and media files via AWS S3 (`django-storages`), and containerizing the entire stack (Django + PostgreSQL + Redis + Celery + Nginx) with **Docker & Docker Compose**
+**Mini project:** Personal blog or portfolio site (no database yet)
 
 ---
-## MILESTONE PROJECTS
+## PHASE 02: MODELS & THE ORM
+_"The database is the heart of your app."_
 
-1. **Project 1 (After Phase 2.5): Task & Issue Tracker (Server-Side Rendered)**
-    - _Focus:_ Models, Relationships, Migrations, Django Forms/ModelForms, CRUD operations, and Django Templates.
-2. **Project 2 (After Phase 2.7): Multi-User Publishing / Blog Platform**
-    - _Focus:_ Custom User Model, Session Authentication, Class-Based Views, Mixins, Permissions, Comments, and customized Django Admin.
-3. **Project 3 (After Phase 3.4): E-Commerce / Marketplace REST API (DRF)**
-    - _Focus:_ Pure JSON API, ModelSerializers, ViewSets, JWT Authentication, Custom Object Permissions, Filtering, Pagination, Rate Limiting, and Swagger Docs.
-4. **Project 4 (After Phase 4.4): Industrial Production Upgrade**
-    - _Focus:_ Migrate Project 3 to PostgreSQL, optimize queries with `select_related`/`prefetch_related`, add Redis caching, offload order confirmation emails to Celery + Redis, write a full `pytest-django` test suite, and containerize with Docker Compose.
+- Models and field types
+- Migrations (`makemigrations`, `migrate`, reading migration files, squashing, data migrations)
+- Relationships (`ForeignKey`, `ManyToMany`, `OneToOne`, `through` models)
+- QuerySets (`filter`, `exclude`, `get`, `order_by`, slicing, lazy evaluation)
+- Field lookups (`__icontains`, `__gte`, `__in`, and others)
+- `Q` and `F` objects
+- Aggregation and annotation (`Count`, `Sum`, `Avg`)
+- Solving the **N+1 problem** with `select_related` and `prefetch_related`
+- Custom managers and QuerySet methods
+- Model methods, `Meta` options, and constraints
+- Signals (and when _not_ to use them)
+- Transactions (`atomic`)
+- Database indexes and query optimization (`.explain()`, `django-debug-toolbar`)
+- PostgreSQL as your default database
+
+**Mini project:** Library or bookstore with relational data
+
+---
+## PHASE 03: VIEWS, FORMS & THE ADMIN
+_"Build full server-rendered applications."_
+
+- Class-based views (`ListView`, `DetailView`, `CreateView`, `UpdateView`, `DeleteView`)
+- Mixins and view composition
+- When to use FBVs vs. CBVs
+- Django Forms and ModelForms
+- Validation (field-level, form-level, custom validators)
+- Formsets and inline formsets
+- File uploads
+- Pagination
+- Messages framework
+- Django Admin (customizing `ModelAdmin`, inlines, actions, filters, search)
+- Custom template tags and filters
+
+**Mini project:** Task manager or CRUD-based app with an admin dashboard
+
+---
+## PHASE 04: AUTHENTICATION & SECURITY
+_"Never trust the user."_
+
+- Django's auth system (`User`, `Group`, `Permission`)
+- Login, logout, password reset flows
+- **Custom user model** (do this at the start of every project)
+- Permissions and decorators (`login_required`, `permission_required`)
+- Sessions and cookies in Django
+- Social login (`django-allauth`)
+- Security built-ins: CSRF, XSS, SQL injection, clickjacking protection
+- OWASP Top 10 applied to Django
+- `python manage.py check --deploy`
+- HTTPS, HSTS, secure cookies
+- Rate limiting and brute-force protection
+
+**Mini project:** Multi-user app with roles (e.g., author, editor, admin)
+
+---
+## PHASE 05: REST APIs WITH DRF
+_"Make Django talk to the world."_
+
+- REST principles and API design
+- Django REST Framework (DRF) basics
+- Serializers (`Serializer`, `ModelSerializer`, nested serializers)
+- API views (`APIView`, generics, `ViewSet`, routers)
+- Authentication (Session, Token, **JWT** with `simplejwt`)
+- Permissions and throttling
+- Filtering, searching, ordering (`django-filter`)
+- Pagination styles
+- Versioning
+- API documentation (OpenAPI/Swagger with `drf-spectacular`)
+- CORS (`django-cors-headers`)
+- Error handling and custom exceptions
+- _(Optional)_ Django Ninja as a modern, async-friendly alternative
+
+**Mini project:** REST API for a social app, e-commerce backend, or a blog
+
+---
+## PHASE 06: ASYNC, BACKGROUND TASKS & REAL-TIME
+_"Apply your async knowledge from Phase 03 of the Python roadmap."_
+
+- Async views in Django
+- ASGI vs. WSGI (Uvicorn, Daphne)
+- Async ORM methods (`aget`, `acreate`, `async for`)
+- Sync vs. async pitfalls (`sync_to_async`, `async_to_sync`)
+- **Celery** with Redis or RabbitMQ
+- Periodic tasks (Celery Beat)
+- Task retries, error handling, idempotency
+- Django Channels and WebSockets
+- Sending emails asynchronously
+- Server-Sent Events (basic)
+
+**Mini project:** Chat app, or an app with background email and report generation
+
+---
+## PHASE 07: PERFORMANCE & CACHING
+_"Make it fast before it's slow."_
+
+- Profiling (`django-debug-toolbar`, `silk`)
+- Redis fundamentals
+- Django's cache framework (per-view, template fragment, low-level)
+- Cache invalidation strategies
+- Database connection pooling
+- Query optimization techniques
+- Bulk operations (`bulk_create`, `bulk_update`)
+- Pagination at scale (cursor pagination)
+- Static file optimization (WhiteNoise, CDN)
+
+---
+## PHASE 08: TESTING & CODE QUALITY
+_"Test your code for what it can handle."_
+
+- `pytest-django` setup
+- Testing models, views, forms, and serializers
+- Django's test client and DRF's `APIClient`
+- Fixtures vs. **factories** (`factory_boy`, `model_bakery`)
+- Mocking external services (email, payment APIs)
+- Testing Celery tasks
+- Integration testing
+- Coverage (`pytest-cov`)
+- Linting and formatting (`ruff`, `black`, `mypy`, `django-stubs`)
+- Pre-commit hooks
+- Load testing (`locust`)
+
+---
+## PHASE 09: DEPLOYMENT & DEVOPS
+_"Ship it."_
+
+- Production settings and secrets management
+- **Docker** and Docker Compose (Django + Postgres + Redis + Celery)
+- Gunicorn (WSGI) and Uvicorn (ASGI)
+- Nginx as a reverse proxy
+- Serving static and media files in production (S3 or similar)
+- CI/CD with GitHub Actions
+- Deploying to a VPS, Render, Railway, Fly.io, or AWS
+- Logging and monitoring (Sentry, structured logging)
+- Database backups and migrations in production
+- Zero-downtime deployment basics
+
+---
+## PHASE 10: ADVANCED & PROFESSIONAL
+_"Think like a senior Django developer."_
+
+- Project architecture (fat models, service layers, selectors)
+- Custom middleware
+- Custom management commands
+- Custom model fields and lookups
+- Multi-tenancy
+- Django internals (request lifecycle, ORM compilation, app registry)
+- Full-text search (PostgreSQL search, Elasticsearch)
+- File storage backends (`django-storages`)
+- Internationalization (i18n/l10n)
+- Reusable apps and packaging
+- Frontend integration: HTMX + Alpine.js (server-driven), or a React/Vue frontend consuming your API
+- Reading Django's source code and contributing
+
+---
+## Capstone Projects
+
+|Level|Project|
+|---|---|
+|Beginner|Blog with auth and comments|
+|Intermediate|E-commerce backend with cart, orders, and payments (Stripe)|
+|Advanced|SaaS app with REST API, Celery, Redis, Docker, CI/CD, and tests at 85%+ coverage|
+
+---
