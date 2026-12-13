@@ -27,16 +27,16 @@ _"Understand what Django is actually abstracting."_
 ## PHASE 01: DJANGO CORE
 _"Learn the MVT mental model."_
 
-- Project setup (`venv`, `django-admin startproject`, `startapp`)
-- Project vs. app structure
-- MVT architecture (Model-View-Template)
-- `settings.py` deep dive (`INSTALLED_APPS`, `MIDDLEWARE`, `DATABASES`)
-- URL routing (`path`, `re_path`, `include`, named URLs, `reverse`)
-- Function-based views (FBVs)
-- Request and response objects
-- Django Template Language (variables, tags, filters, inheritance, includes)
-- Static files and media files
-- Environment variables and settings split (dev/prod), using `django-environ` or `python-decouple`
+1. [[Project Setup]] - (`venv`, `startproject`, `startapp`)
+2. [[Project vs App Structure]]
+3. [[MVT Architecture]] - (Model-View-Template)
+4. [[Settings.py Deep Dive]] - (`INSTALLED_APPS`, `MIDDLEWARE`, `DATABASES`)
+5. [[URL Routing]] - (`path`, `re_path`, `include`, named URLs, `reverse`)
+6. [[Function-Based Views]]
+7. [[Request and Response Objects]]
+8. [[Django Template Language]]
+9. [[Static and Media Files]]
+10. [[Environment Variables and Settings Split]]
 
 **Mini project:** Personal blog or portfolio site (no database yet)
 
@@ -44,38 +44,37 @@ _"Learn the MVT mental model."_
 ## PHASE 02: MODELS & THE ORM
 _"The database is the heart of your app."_
 
-- Models and field types
-- Migrations (`makemigrations`, `migrate`, reading migration files, squashing, data migrations)
-- Relationships (`ForeignKey`, `ManyToMany`, `OneToOne`, `through` models)
-- QuerySets (`filter`, `exclude`, `get`, `order_by`, slicing, lazy evaluation)
-- Field lookups (`__icontains`, `__gte`, `__in`, and others)
-- `Q` and `F` objects
-- Aggregation and annotation (`Count`, `Sum`, `Avg`)
-- Solving the **N+1 problem** with `select_related` and `prefetch_related`
-- Custom managers and QuerySet methods
-- Model methods, `Meta` options, and constraints
-- Signals (and when _not_ to use them)
-- Transactions (`atomic`)
-- Database indexes and query optimization (`.explain()`, `django-debug-toolbar`)
-- PostgreSQL as your default database
+1. [[Models and Field Types]]
+2. [[Migrations]]
+3. [[Relationships]]
+4. [[QuerySets and CRUD]]
+5. [[Field Lookups]]
+6. [[Aggregation and Annotation]]
+7. [[Query Optimization]]
+8. [[Custom Managers and QuerySet Methods]]
+9. [[Model Methods, Meta Options and Constraints]]
+10. [[Signals]] - (and when _not_ to use them)
+11. [[Transactions]] - (`atomic`)
+12. [[Database Indexes and Query Optimization]]
+13. [[PostgreSQL as Your Default Database]]
 
-**Mini project:** Library or bookstore with relational data
+**Mini project:** Library or bookstore with relational data.
 
 ---
 ## PHASE 03: VIEWS, FORMS & THE ADMIN
 _"Build full server-rendered applications."_
 
-- Class-based views (`ListView`, `DetailView`, `CreateView`, `UpdateView`, `DeleteView`)
-- Mixins and view composition
-- When to use FBVs vs. CBVs
-- Django Forms and ModelForms
-- Validation (field-level, form-level, custom validators)
-- Formsets and inline formsets
-- File uploads
-- Pagination
-- Messages framework
-- Django Admin (customizing `ModelAdmin`, inlines, actions, filters, search)
-- Custom template tags and filters
+1. [[Class-Based Views]]
+2. [[Mixins and View Composition]]
+3. [[FBVs vs CBVs]]
+4. [[Forms and ModelForms]]
+5. [[Validation]]
+6. [[Formsets and Inline Formsets]]
+7. [[File Uploads]]
+8. [[Pagination]]
+9. [[Messages Framework]]
+10. [[Django Admin]]
+11. [[Custom Template Tags and Filters]]
 
 **Mini project:** Task manager or CRUD-based app with an admin dashboard
 
@@ -83,17 +82,17 @@ _"Build full server-rendered applications."_
 ## PHASE 04: AUTHENTICATION & SECURITY
 _"Never trust the user."_
 
-- Django's auth system (`User`, `Group`, `Permission`)
-- Login, logout, password reset flows
-- **Custom user model** (do this at the start of every project)
-- Permissions and decorators (`login_required`, `permission_required`)
-- Sessions and cookies in Django
-- Social login (`django-allauth`)
-- Security built-ins: CSRF, XSS, SQL injection, clickjacking protection
-- OWASP Top 10 applied to Django
-- `python manage.py check --deploy`
-- HTTPS, HSTS, secure cookies
-- Rate limiting and brute-force protection
+1. [[Django's Authentication System]]
+2. [[Login, Logout, and Password Reset]]
+3. [[Custom User Model]]
+4. [[Permissions and Decorators]]
+5. [[Sessions and Cookies in Django]]
+6. [[Social Login with django-allauth]]
+7. [[Django Security Built-ins]]
+8. [[OWASP Top 10 Applied to Django]]
+9. [[Check Deploy & Production Checklist]]
+10. [[HTTPS, HSTS, and Secure Cookies]]
+11. [[Rate Limiting and Brute-Force Protection]]
 
 **Mini project:** Multi-user app with roles (e.g., author, editor, admin)
 

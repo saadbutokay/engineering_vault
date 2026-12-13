@@ -2,20 +2,18 @@
 > Understand exactly what travels between browser and server, so that Django's `HttpRequest`, `HttpResponse`, middleware, sessions, and auth stop feeling like magic.
 
 ---
-
 ## 1. What is HTTP?
-
 **HTTP (HyperText Transfer Protocol)** is the application-layer protocol that browsers, mobile apps, and API clients use to talk to web servers.
 
-Key properties:
+**Key properties:**
 
-| Property | Meaning |
-|---|---|
-| **Client-server** | Client sends a *request*, server returns a *response*. The server never starts the conversation. |
-| **Stateless** | Each request is independent. The server remembers nothing between requests unless you add something (cookies and sessions). |
-| **Text-based (HTTP/1.x)** | Requests and responses are readable text. HTTP/2 and 3 use binary framing, but the concepts are identical. |
-| **Runs on TCP/TLS** | HTTP/3 runs on QUIC (UDP). HTTPS = HTTP over TLS (encrypted). |
-| **Extensible** | Behavior is controlled by *headers*. |
+| Property                  | Meaning                                                                                                                     |
+| ------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
+| **Client-server**         | Client sends a *request*, server returns a *response*. The server never starts the conversation.                            |
+| **Stateless**             | Each request is independent. The server remembers nothing between requests unless you add something (cookies and sessions). |
+| **Text-based (HTTP/1.x)** | Requests and responses are readable text. HTTP/2 and 3 use binary framing, but the concepts are identical.                  |
+| **Runs on TCP/TLS**       | HTTP/3 runs on QUIC (UDP). HTTPS = HTTP over TLS (encrypted).                                                               |
+| **Extensible**            | Behavior is controlled by *headers*.                                                                                        |
 
 > [!important] The core idea
 > **Statelessness** is why cookies and sessions exist. Remember this and the rest of the note makes sense.
@@ -33,7 +31,6 @@ Key properties:
 > As a Django dev you rarely care about the version. Nginx or your load balancer handles it. Django sees the same request either way.
 
 ### Anatomy of a URL
-
 ```
 https://user@example.com:8000/blog/posts/?page=2&sort=new#comments
 └─┬─┘   └──────┬───────┘└─┬─┘└────┬─────┘└──────┬───────┘└───┬───┘
@@ -48,11 +45,9 @@ scheme      host        port    path        query string   fragment
 - **Fragment**: `#comments` is **never sent to the server**. It's browser-only.
 
 ---
-
 ## 2. Anatomy of a Request and Response
 
 ### Raw request
-
 ```http
 POST /api/posts/ HTTP/1.1
 Host: example.com
