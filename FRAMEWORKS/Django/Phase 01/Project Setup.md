@@ -1,6 +1,8 @@
 > [!abstract] Goal
 > Go from an empty folder to a running Django project with a clean, repeatable setup: an isolated virtual environment, a project created with `django-admin startproject`, an app created with `startapp`, and a first page served in the browser. Understand every file that gets generated, so nothing in your project is a mystery.
 
+Use [[Django Project Structure Cheatsheet|this]] : Django Project Structure Cheatsheet.
+
 ---
 ## 1. Prerequisites
 

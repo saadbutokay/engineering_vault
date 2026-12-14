@@ -100,19 +100,18 @@ _"Never trust the user."_
 ## PHASE 05: REST APIs WITH DRF
 _"Make Django talk to the world."_
 
-- REST principles and API design
-- Django REST Framework (DRF) basics
-- Serializers (`Serializer`, `ModelSerializer`, nested serializers)
-- API views (`APIView`, generics, `ViewSet`, routers)
-- Authentication (Session, Token, **JWT** with `simplejwt`)
-- Permissions and throttling
-- Filtering, searching, ordering (`django-filter`)
-- Pagination styles
-- Versioning
-- API documentation (OpenAPI/Swagger with `drf-spectacular`)
-- CORS (`django-cors-headers`)
-- Error handling and custom exceptions
-- _(Optional)_ Django Ninja as a modern, async-friendly alternative
+1. [[REST Principles and API Design]]
+2. [[DRF Basics]]
+3. [[DRF Serializers]]
+4. [[APIViews, Generics, ViewSets, and Routers]]
+5. [[DRF Authentication]]
+6. [[DRF Permissions and Throttling]]
+7. [[Filtering, Search, and Ordering]]
+8. [[API Pagination Styles]]
+9. [[API Versioning and OpenAPI Documentation]]
+10. [[Cross-Origin Resource Sharing]]
+11. [[DRF Error Handling and Custom Exceptions]]
+12. [[Django Ninja]] - (Optional)
 
 **Mini project:** REST API for a social app, e-commerce backend, or a blog
 
@@ -120,16 +119,15 @@ _"Make Django talk to the world."_
 ## PHASE 06: ASYNC, BACKGROUND TASKS & REAL-TIME
 _"Apply your async knowledge from Phase 03 of the Python roadmap."_
 
-- Async views in Django
-- ASGI vs. WSGI (Uvicorn, Daphne)
-- Async ORM methods (`aget`, `acreate`, `async for`)
-- Sync vs. async pitfalls (`sync_to_async`, `async_to_sync`)
-- **Celery** with Redis or RabbitMQ
-- Periodic tasks (Celery Beat)
-- Task retries, error handling, idempotency
-- Django Channels and WebSockets
-- Sending emails asynchronously
-- Server-Sent Events (basic)
+1. [[Async Views, ASGI, and WSGI]]
+2. [[Django Async ORM Methods]]
+3. [[Sync and Async Boundaries]]
+4. [[Celery with Django]]
+5. [[Periodic Tasks with Celery Beat]]
+6. [[Celery Retries, Errors, and Idempotency]]
+7. [[Django Channels and WebSockets]]
+8. [[Asynchronous Email with Celery]]
+9. [[Server-Sent Events]] - (Basic)
 
 **Mini project:** Chat app, or an app with background email and report generation
 
@@ -137,63 +135,63 @@ _"Apply your async knowledge from Phase 03 of the Python roadmap."_
 ## PHASE 07: PERFORMANCE & CACHING
 _"Make it fast before it's slow."_
 
-- Profiling (`django-debug-toolbar`, `silk`)
-- Redis fundamentals
-- Django's cache framework (per-view, template fragment, low-level)
-- Cache invalidation strategies
-- Database connection pooling
-- Query optimization techniques
-- Bulk operations (`bulk_create`, `bulk_update`)
-- Pagination at scale (cursor pagination)
-- Static file optimization (WhiteNoise, CDN)
+1. [[Profiling Django]] - (with Debug Toolbar and Silk)
+2. [[Redis Fundamentals for Django]]
+3. [[Django's Cache Framework]]
+4. [[Cache Invalidation Strategies]]
+5. [[Database Connection Pooling]]
+6. [[Django Query Optimization Techniques]]
+7. [[Bulk Operations]] - (`bulk_create` and `bulk_update`)
+8. [[Pagination at Scale and Cursor Pagination]]
+9. [[Static File Optimization]] - (WhiteNoise and CDN)
 
 ---
 ## PHASE 08: TESTING & CODE QUALITY
 _"Test your code for what it can handle."_
 
-- `pytest-django` setup
-- Testing models, views, forms, and serializers
-- Django's test client and DRF's `APIClient`
-- Fixtures vs. **factories** (`factory_boy`, `model_bakery`)
-- Mocking external services (email, payment APIs)
-- Testing Celery tasks
-- Integration testing
-- Coverage (`pytest-cov`)
-- Linting and formatting (`ruff`, `black`, `mypy`, `django-stubs`)
-- Pre-commit hooks
-- Load testing (`locust`)
+1. [[Pytest Django Setup]]
+2. [[Testing Models, Views, and Forms]]
+3. [[Testing Serializers and APIs with APIClient]]
+4. [[Fixtures vs Factories]]
+5. [[Mocking External Services]]
+6. [[Testing Celery Tasks]]
+7. [[Integration Testing]]
+8. [[Coverage with pytest-cov]]
+9. [[Ruff, Black, mypy, and django-stubs]]
+10. [[Pre-Commit Hooks]]
+11. [[Load Testing with Locust]]
 
 ---
 ## PHASE 09: DEPLOYMENT & DEVOPS
 _"Ship it."_
 
-- Production settings and secrets management
-- **Docker** and Docker Compose (Django + Postgres + Redis + Celery)
-- Gunicorn (WSGI) and Uvicorn (ASGI)
-- Nginx as a reverse proxy
-- Serving static and media files in production (S3 or similar)
-- CI/CD with GitHub Actions
-- Deploying to a VPS, Render, Railway, Fly.io, or AWS
-- Logging and monitoring (Sentry, structured logging)
-- Database backups and migrations in production
-- Zero-downtime deployment basics
+1. [[Production Settings and Secrets Management]]
+2. [[Docker and Docker Compose for Django]]
+3. [[Gunicorn and Uvicorn]]
+4. [[Nginx as a Reverse Proxy]]
+5. [[Serving Static and Media Files in Production]]
+6. [[GitHub Actions - CICD]]
+7. [[Choosing a Django Hosting Platform]]
+8. [[Logging, Monitoring, and Sentry]]
+9. [[Database Backups and Production Migrations]]
+10. [[Zero-Downtime Deployment Basics]]
 
 ---
 ## PHASE 10: ADVANCED & PROFESSIONAL
 _"Think like a senior Django developer."_
 
-- Project architecture (fat models, service layers, selectors)
-- Custom middleware
-- Custom management commands
-- Custom model fields and lookups
-- Multi-tenancy
-- Django internals (request lifecycle, ORM compilation, app registry)
-- Full-text search (PostgreSQL search, Elasticsearch)
-- File storage backends (`django-storages`)
-- Internationalization (i18n/l10n)
-- Reusable apps and packaging
-- Frontend integration: HTMX + Alpine.js (server-driven), or a React/Vue frontend consuming your API
-- Reading Django's source code and contributing
+1. [[Project Architecture]]
+2. [[Custom Middleware]]
+3. [[Custom Management Commands]]
+4. [[Custom Model Fields and Lookups]]
+5. [[Multi-Tenancy in Django]]
+6. [[Django Internals]]
+7. [[Full Text Search]]
+8. [[File Storage Backends and django-storages]]
+9. [[Internationalization and Localization]]
+10. [[Reusable Django Apps and Packaging]]
+11. [[Frontend Integration]]
+12. [[Reading Django's Source and Contributing]]
 
 ---
 ## Capstone Projects

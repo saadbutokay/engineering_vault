@@ -32,21 +32,3 @@
 3. [[Python-Specific Efficiency]]
 
 ---
-## PHASE 03 : ASYNC PROGRAMMING & CONCURRENCY
-*"Learn the core mental models!"*
-
-1. [[Asyncio Fundamentals]]
-2. [[Async Database Operations]]
-3. [[Threading vs Multiprocessing vs Async]]
-4. [[Async HTTP Clients]]
-
----
-## PHASE 04 : TESTING & CODE QUALITY
-*"Test your codes what they can handle."*
-
-1. [[pytest Fundamentals]]
-2. [[Unit Testing & Mocking]]
-3. [[Integration Testing]]
-4. [[Test Coverage, CICD Pipeline & Load Testing]]
-
----
